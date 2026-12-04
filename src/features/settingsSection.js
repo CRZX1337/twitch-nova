@@ -11,6 +11,9 @@ export function mountSettingsSection(state, { onSettings }) {
   if (balloon.querySelector(`[${MARK}]`)) return true; // schon da
 
   const popover = balloon.querySelector('.chat-settings__popover') ?? balloon;
+  // In Twitchs eigenen Scroll-Bereich, sonst wird die Sektion unten abgeschnitten,
+  // sobald weitere Erweiterungen (z. B. BetterTTV) eigene Einträge hinzufügen.
+  const list = popover.querySelector('.scrollable-area') ?? popover;
   const box = document.createElement('div');
   box.setAttribute(MARK, '');
   box.className = 'tnova-settings';
@@ -61,7 +64,7 @@ export function mountSettingsSection(state, { onSettings }) {
     write(key, el.type === 'checkbox' ? el.checked : el.type === 'range' ? Number(el.value) : el.value);
   });
 
-  popover.appendChild(box);
+  list.prepend(box);
   sync();
   return true;
 }

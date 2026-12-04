@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Twitch Nova
 // @namespace    https://github.com/CRZX1337/twitch-nova
-// @version      3.1.2
+// @version      3.1.3
 // @description  Moderner Look für twitch.tv: Theme, Player-Chrome und Chat — als Userscript.
 // @author       CRZX1337
 // @homepageURL  https://github.com/CRZX1337/twitch-nova
@@ -30,7 +30,7 @@
   var player_default = '/* Player: eigener Rahmen mit Luft zu Nav/Seitenrand, Control-Bar.\n\n   Wichtig zu Twitchs Player:\n   - .video-player ist absolut positioniert (inset:0) \u2014 Position nie \xFCberschreiben,\n     sonst kollabiert der Player auf H\xF6he 0.\n   - .persistent-player ist absolut + inline `overflow: hidden`. Der 12px-Rahmen\n     (unser padding) wird von den Player-Kindern nicht \xFCberdeckt \u2014 deshalb sitzt\n     der Ambient-Glow als Hintergrund auf diesem Wrapper. Ein box-shadow am\n     Player selbst wird vom overflow beschnitten und ist unsichtbar. */\n\nhtml.tnova .persistent-player {\n  padding: var(--tnova-gap) var(--tnova-gap) calc(var(--tnova-gap) - 4px) var(--tnova-gap) !important;\n  box-sizing: border-box !important;\n}\n\nhtml.tnova .video-player__container {\n  border-radius: var(--tnova-radius) !important;\n  border: 1px solid var(--tnova-border);\n  overflow: hidden;\n  background: #000;\n}\n\nhtml.tnova [data-a-target="video-player"] { background: transparent !important; }\n\n/* Ambient-Glow: Licht aus der Akzentfarbe im Rahmen um den Player.\n   Kein Pixel-Sampling mehr \u2014 Firefox taintet den Canvas bei fremden Streams,\n   Auslesen der Videofarben ist dort nicht m\xF6glich (SecurityError). */\nhtml.tnova.tnova--glow .persistent-player {\n  background:\n    radial-gradient(\n      120% 90% at 50% -8%,\n      color-mix(in srgb, var(--tnova-accent) 42%, transparent) 0%,\n      color-mix(in srgb, var(--tnova-accent) 14%, transparent) 45%,\n      transparent 75%\n    ) !important;\n  border-radius: calc(var(--tnova-radius) + var(--tnova-gap)) !important;\n  transition: background 220ms ease;\n}\n\n/* Vollbild: Twitchs Vollbild geh\xF6rt dem Video. Kein Rahmen, keine Rundung, kein Glow \u2014\n   nur die Control-Bar bleibt gestylt. Klasse kommt aus main.js (fullscreenchange). */\nhtml.tnova.tnova--fullscreen .persistent-player,\nhtml.tnova .persistent-player:fullscreen {\n  padding: 0 !important;\n  background: #000 !important;\n  border-radius: 0 !important;\n  width: 100% !important;\n  max-height: 100vh !important;\n}\n\nhtml.tnova.tnova--fullscreen .video-player__container,\nhtml.tnova .video-player__container:fullscreen {\n  border: 0 !important;\n  border-radius: 0 !important;\n  box-shadow: none !important;\n}\n\nhtml.tnova.tnova--fullscreen .video-player__container video {\n  border-radius: 0 !important;\n}\n\n/* Twitch setzt am Wrapper inline width/max-height \u2014 im Vollbild muss das weg,\n   sonst bleibt ein Rand bzw. die H\xF6he wird beschnitten. */\nhtml.tnova.tnova--fullscreen .persistent-player:fullscreen,\nhtml.tnova .persistent-player:fullscreen,\nhtml.tnova.tnova--fullscreen [data-a-target="video-player"]:fullscreen,\nhtml.tnova .video-player:fullscreen {\n  width: 100% !important;\n  height: 100% !important;\n  max-height: 100vh !important;\n  max-width: 100vw !important;\n}\n\nhtml.tnova.tnova--fullscreen .video-player__container:fullscreen,\nhtml.tnova .video-player__container:fullscreen {\n  width: 100% !important;\n  height: 100% !important;\n}\n\n/* Control-Bar: ruhiger Verlauf, keine harte Kante */\nhtml.tnova [data-a-target="player-controls"] {\n  background: linear-gradient(\n    180deg,\n    rgb(8 8 14 / 0) 0%,\n    rgb(8 8 14 / 0.72) 42%,\n    rgb(8 8 14 / 0.96) 100%\n  ) !important;\n  backdrop-filter: blur(8px);\n  padding: 6px 10px 8px !important;\n  border-top: 0;\n}\n\nhtml.tnova [data-a-target="player-controls"] button {\n  border-radius: 8px;\n  transition: background 120ms ease;\n}\nhtml.tnova [data-a-target="player-controls"] button:hover {\n  background: rgb(255 255 255 / 0.14) !important;\n}\n\n/* Slider im Akzent */\nhtml.tnova .volume-slider__slider-container [data-test-selector="tw-range__fill-value-selector"] {\n  background: var(--tnova-accent) !important;\n}\n';
 
   // src/styles/settings.css
-  var settings_default = '/* Einstellungs-Sektion in Twitchs Chat-Einstellungen. */\n\n.tnova-settings {\n  margin-top: 6px;\n  padding: 10px 10px 8px;\n  border-top: 1px solid var(--tnova-border);\n  display: grid;\n  gap: 8px;\n  font-family: var(--tnova-font);\n}\n\n.tnova-settings__title {\n  font-size: 10px;\n  font-weight: 700;\n  letter-spacing: 0.09em;\n  text-transform: uppercase;\n  color: var(--tnova-accent);\n}\n\n.tnova-settings__row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n  font-size: 12px;\n  color: var(--tnova-text);\n  cursor: pointer;\n}\n\n.tnova-settings__row--stack {\n  display: grid;\n  gap: 6px;\n}\n\n.tnova-settings__row span {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n}\n\n.tnova-settings__row b {\n  color: var(--tnova-muted);\n  font-weight: 500;\n  font-variant-numeric: tabular-nums;\n}\n\n.tnova-settings input[type="color"] {\n  width: 46px;\n  height: 24px;\n  padding: 2px;\n  border: 1px solid var(--tnova-border);\n  border-radius: 7px;\n  background: var(--tnova-surface-2);\n  cursor: pointer;\n}\n\n.tnova-settings input[type="range"] {\n  width: 100%;\n  height: 4px;\n  accent-color: var(--tnova-accent);\n  cursor: pointer;\n}\n\n.tnova-settings input[type="checkbox"] {\n  width: 15px;\n  height: 15px;\n  accent-color: var(--tnova-accent);\n  cursor: pointer;\n}\n';
+  var settings_default = '/* Einstellungs-Sektion in Twitchs Chat-Einstellungen. */\n\n.tnova-settings {\n  margin: 0 0 6px;\n  padding: 4px 8px 10px;\n  border-bottom: 1px solid var(--tnova-border);\n  display: grid;\n  gap: 8px;\n  font-family: var(--tnova-font);\n}\n\n.tnova-settings__title {\n  font-size: 10px;\n  font-weight: 700;\n  letter-spacing: 0.09em;\n  text-transform: uppercase;\n  color: var(--tnova-accent);\n}\n\n.tnova-settings__row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n  min-height: 24px;\n  padding: 1px 0;\n  font-size: 12px;\n  color: var(--tnova-text);\n  cursor: pointer;\n}\n\n.tnova-settings__row--stack {\n  display: grid;\n  gap: 6px;\n}\n\n.tnova-settings__row span {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n}\n\n.tnova-settings__row b {\n  color: var(--tnova-muted);\n  font-weight: 500;\n  font-variant-numeric: tabular-nums;\n}\n\n.tnova-settings input[type="color"] {\n  width: 46px;\n  height: 24px;\n  padding: 2px;\n  border: 1px solid var(--tnova-border);\n  border-radius: 7px;\n  background: var(--tnova-surface-2);\n  cursor: pointer;\n}\n\n.tnova-settings input[type="range"] {\n  width: 100%;\n  height: 4px;\n  accent-color: var(--tnova-accent);\n  cursor: pointer;\n}\n\n.tnova-settings input[type="checkbox"] {\n  width: 15px;\n  height: 15px;\n  accent-color: var(--tnova-accent);\n  cursor: pointer;\n}\n';
 
   // src/core/settings.js
   var STORAGE_KEY = "tnova.settings.v4";
@@ -154,6 +154,7 @@
     if (!balloon) return false;
     if (balloon.querySelector(`[${MARK}]`)) return true;
     const popover = balloon.querySelector(".chat-settings__popover") ?? balloon;
+    const list = popover.querySelector(".scrollable-area") ?? popover;
     const box = document.createElement("div");
     box.setAttribute(MARK, "");
     box.className = "tnova-settings";
@@ -197,7 +198,7 @@
       const el = e.target;
       write(key, el.type === "checkbox" ? el.checked : el.type === "range" ? Number(el.value) : el.value);
     });
-    popover.appendChild(box);
+    list.prepend(box);
     sync();
     return true;
   }
@@ -210,7 +211,7 @@
   }
 
   // src/main.js
-  var VERSION = true ? "3.1.2" : "dev";
+  var VERSION = true ? "3.1.3" : "dev";
   var STYLE_ID = "tnova-style";
   var HTML = document.documentElement;
   function injectStyle() {
