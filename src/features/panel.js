@@ -1,14 +1,6 @@
 // Panel: eigenes DOM unter <body>, keine Berührung von Twitchs React-Bäumen.
 const ID = 'tnova-panel';
 
-const ROWS = [
-  ['chat.grouping', 'Chat gruppieren'],
-  ['chat.compact', 'Kompakt (ohne Namen)'],
-  ['player.glow', 'Ambient-Glow'],
-  ['player.speedControls', 'Speed-Button'],
-  ['player.pipButton', 'PiP-Button'],
-];
-
 export function mountPanel(state, { onSettings }) {
   if (!document.body) return;
   let root = document.getElementById(ID);
@@ -33,7 +25,7 @@ export function mountPanel(state, { onSettings }) {
       </div>
 
       <div class="tnova-section">
-        <div class="tnova-label"><span>Akzent</span></div>
+        <div class="tnova-label"><span>Akzent</span><span data-out="accent"></span></div>
         <input type="color" data-key="accent">
       </div>
 
@@ -43,11 +35,11 @@ export function mountPanel(state, { onSettings }) {
       </div>
 
       <div class="tnova-section">
-        ${ROWS.map(([key, label]) => `<label class="tnova-toggle"><input type="checkbox" data-key="${key}"> ${label}</label>`).join('')}
+        <label class="tnova-toggle"><input type="checkbox" data-key="glow"> Ambient-Glow</label>
       </div>
 
       <footer>
-        <span>Einstellungen <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></span>
+        <span><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></span>
         <span data-out="version"></span>
       </footer>`;
     document.body.appendChild(root);
@@ -69,30 +61,21 @@ export function mountPanel(state, { onSettings }) {
     });
     root.querySelector('[data-tnova-close]').addEventListener('click', () => toggle(false));
 
-    const read = (key) => key.split('.').reduce((o, k) => o?.[k], state.settings);
-
     const sync = () => {
       const s = state.settings;
       root.querySelector('[data-key="theme"]').value = s.theme;
       root.querySelector('[data-key="accent"]').value = s.accent;
       root.querySelector('[data-key="radius"]').value = String(s.radius);
+      root.querySelector('[data-key="glow"]').checked = !!s.glow;
       root.querySelector('[data-out="radius"]').textContent = `${s.radius} px`;
-      for (const el of root.querySelectorAll('input[type="checkbox"]')) {
-        el.checked = !!read(el.dataset.key);
-      }
+      root.querySelector('[data-out="accent"]').textContent = s.accent.toUpperCase();
     };
 
     const write = (key, value) => {
-      const next = structuredClone(state.settings);
-      const parts = key.split('.');
-      let obj = next;
-      for (const p of parts.slice(0, -1)) obj = obj[p];
-      obj[parts.at(-1)] = value;
-      onSettings(next);
+      onSettings({ ...state.settings, [key]: value });
       sync();
     };
 
-    // 'input' für Slider/Farbe (live), 'change' für Select/Checkbox
     root.addEventListener('input', (e) => {
       const el = e.target;
       const key = el.dataset?.key;
@@ -110,7 +93,7 @@ export function mountPanel(state, { onSettings }) {
     root.__sync = sync;
   }
 
-  root.querySelector('[data-out="version"]').textContent = `v${window.__tnova?.version ?? ''}`;
+  root.querySelector('[data-out="version"]').textContent = window.__tnova?.version ? `v${window.__tnova.version}` : '';
   root.__sync?.();
 }
 

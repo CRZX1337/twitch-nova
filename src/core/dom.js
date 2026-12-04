@@ -1,9 +1,4 @@
-// Kleine DOM-Helfer. Keine this-Bindung, keine Klassen — nur Funktionen.
-export const S = {
-  at: (name) => `[data-a-target="${name}"]`,
-  ts: (name) => `[data-test-selector="${name}"]`,
-};
-
+// Kleine Helfer ohne this-Bindung.
 export function throttle(fn, ms) {
   let last = -Infinity; // erster Aufruf läuft immer sofort
   let timer = null;
@@ -21,14 +16,5 @@ export function throttle(fn, ms) {
         fn(...lastArgs);
       }, ms - (now - last));
     }
-  };
-}
-
-export function once(fn) {
-  let done = false;
-  return (...args) => {
-    if (done) return undefined;
-    done = true;
-    return fn(...args);
   };
 }

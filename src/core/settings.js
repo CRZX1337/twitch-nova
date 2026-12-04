@@ -1,20 +1,12 @@
 // Einstellungen: Defaults, toleranter Merge, Persistenz in localStorage.
-export const STORAGE_KEY = 'tnova.settings.v2';
+export const STORAGE_KEY = 'tnova.settings.v3';
 
 export const DEFAULTS = {
-  version: 2,
+  version: 3,
   theme: 'aurora', // 'aurora' | 'midnight' | 'mono'
   accent: '#8b5cf6',
   radius: 14, // px, 0..20
-  chat: {
-    grouping: true,
-    compact: false,
-  },
-  player: {
-    glow: true,
-    speedControls: true,
-    pipButton: true,
-  },
+  glow: true, // Ambient-Glow aus der Akzentfarbe
 };
 
 const isObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
@@ -31,9 +23,9 @@ export function mergeSettings(base, patch) {
 export function loadSettings(storage = globalThis.localStorage) {
   try {
     const raw = storage?.getItem(STORAGE_KEY);
-    return raw ? mergeSettings(DEFAULTS, JSON.parse(raw)) : structuredClone(DEFAULTS);
+    return raw ? mergeSettings(DEFAULTS, JSON.parse(raw)) : { ...DEFAULTS };
   } catch {
-    return structuredClone(DEFAULTS);
+    return { ...DEFAULTS };
   }
 }
 

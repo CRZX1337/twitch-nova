@@ -8,10 +8,11 @@ test('mergeSettings ignoriert unbekannte Keys', () => {
   assert.equal('hack' in out, false);
 });
 
-test('mergeSettings merged verschachtelt und lässt Defaults stehen', () => {
-  const out = mergeSettings(DEFAULTS, { chat: { compact: true } });
-  assert.equal(out.chat.compact, true);
-  assert.equal(out.chat.grouping, DEFAULTS.chat.grouping);
+test('mergeSettings übernimmt bekannte Werte und lässt den Rest stehen', () => {
+  const out = mergeSettings(DEFAULTS, { radius: 4 });
+  assert.equal(out.radius, 4);
+  assert.equal(out.theme, DEFAULTS.theme);
+  assert.equal(out.glow, DEFAULTS.glow);
 });
 
 test('loadSettings liefert Defaults bei kaputtem JSON', () => {

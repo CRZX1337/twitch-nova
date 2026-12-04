@@ -1,12 +1,16 @@
-/* Player: eigener Rahmen mit Luft zum Nav/Seitenrand, Control-Bar, Zusatzbuttons.
-   Twitch positioniert .video-player selbst (absolute/inset:0) — Position nie überschreiben,
-   sonst kollabiert der Player auf Höhe 0. Eingerückt wird über padding am Wrapper:
-   Twitch messen die Breite daran und rechnen das 16:9-Verhältnis neu. */
+/* Player: eigener Rahmen mit Luft zu Nav/Seitenrand, Control-Bar.
+
+   Wichtig zu Twitchs Player:
+   - .video-player ist absolut positioniert (inset:0) — Position nie überschreiben,
+     sonst kollabiert der Player auf Höhe 0.
+   - .persistent-player ist absolut + inline `overflow: hidden`. Der 12px-Rahmen
+     (unser padding) wird von den Player-Kindern nicht überdeckt — deshalb sitzt
+     der Ambient-Glow als Hintergrund auf diesem Wrapper. Ein box-shadow am
+     Player selbst wird vom overflow beschnitten und ist unsichtbar. */
 
 html.tnova .persistent-player {
   padding: var(--tnova-gap) var(--tnova-gap) calc(var(--tnova-gap) - 4px) var(--tnova-gap) !important;
   box-sizing: border-box !important;
-  background: transparent !important;
 }
 
 html.tnova .video-player__container {
@@ -18,13 +22,19 @@ html.tnova .video-player__container {
 
 html.tnova [data-a-target="video-player"] { background: transparent !important; }
 
-/* Ambient-Glow als Box-Shadow: folgt den abgerundeten Ecken und wird nicht beschnitten. */
-html.tnova.tnova--glow .video-player__container {
-  box-shadow:
-    0 0 0 1px var(--tnova-border),
-    0 0 60px -12px var(--tnova-glow, transparent),
-    0 26px 60px -34px rgb(0 0 0 / 0.9);
-  transition: box-shadow 900ms linear;
+/* Ambient-Glow: Licht aus der Akzentfarbe im Rahmen um den Player.
+   Kein Pixel-Sampling mehr — Firefox taintet den Canvas bei fremden Streams,
+   Auslesen der Videofarben ist dort nicht möglich (SecurityError). */
+html.tnova.tnova--glow .persistent-player {
+  background:
+    radial-gradient(
+      120% 90% at 50% -8%,
+      color-mix(in srgb, var(--tnova-accent) 42%, transparent) 0%,
+      color-mix(in srgb, var(--tnova-accent) 14%, transparent) 45%,
+      transparent 75%
+    ) !important;
+  border-radius: calc(var(--tnova-radius) + var(--tnova-gap)) !important;
+  transition: background 220ms ease;
 }
 
 /* Control-Bar: ruhiger Verlauf, keine harte Kante */
@@ -48,33 +58,7 @@ html.tnova [data-a-target="player-controls"] button:hover {
   background: rgb(255 255 255 / 0.14) !important;
 }
 
-/* Volumen-/Seek-Slider im Akzent */
-html.tnova [data-a-target="player-controls"] [role="slider"] [data-test-selector="tw-range__fill-value-selector"],
+/* Slider im Akzent */
 html.tnova .volume-slider__slider-container [data-test-selector="tw-range__fill-value-selector"] {
   background: var(--tnova-accent) !important;
 }
-
-/* Eigene Zusatzbuttons (speed, pip) */
-html.tnova [data-tnova-btn] {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 34px;
-  height: 28px;
-  padding: 0 9px;
-  margin-left: 2px;
-  border-radius: 8px;
-  border: 1px solid transparent;
-  background: rgb(255 255 255 / 0.08);
-  color: var(--tnova-text);
-  font: 600 11px/1 var(--tnova-font);
-  letter-spacing: 0.02em;
-  cursor: pointer;
-  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
-}
-html.tnova [data-tnova-btn]:hover {
-  background: var(--tnova-accent-soft);
-  border-color: var(--tnova-accent);
-  color: #fff;
-}
-html.tnova [data-tnova-btn]:active { transform: translateY(1px); }

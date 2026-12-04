@@ -35,25 +35,24 @@ Tampermonkey prüft das automatisch (Standard: täglich) und aktualisiert, sobal
 | Theme | Drei Paletten (Aurora, Midnight, Mono), freie Akzentfarbe, Radius-Regler. Flächen/Text/Rahmen über Twitchs Tokens, Radien gezielt statt global. |
 | Chrome | Top-Nav mit Blur und Haarlinie, Suchfeld als Pill, Sidebar-Hover, Karten mit Rahmen, dunkle Formularelemente (`color-scheme: dark`), ruhige Scrollbars, sichtbarer Fokusring |
 | Chat | Eigene Karte, Zeilen-Padding 4/8 px, Hover-Fläche, Mentions im Akzent, gelöschte Nachrichten gedimmt, Eingabe mit Fokusring, Send-Button im Akzent |
-| Chat-Extras | Gruppierung aufeinanderfolgender Nachrichten desselben Autors, optional kompakt ohne Namenswiederholung |
-| Player | 14 px Radius + Haarlinie, Ambient-Glow aus den Videofarben, Control-Bar mit Blur und runden Buttons, Speed-Button (0,5×–2×), PiP-Button |
+| Player | 14 px Radius + Haarlinie, Ambient-Glow (Licht aus der Akzentfarbe im Rahmen), Control-Bar mit Blur und runden Buttons |
 
-**Bewusst nicht enthalten:** Werbeblockierung, Twitch-API-Zugriffe, Automatisierung, Datensammlung, eigene Timestamps (Twitch hat die Chat-Zeit selbst). Das Skript ändert Darstellung und fügt zwei Player-Buttons hinzu.
+**Bewusst nicht enthalten:** Werbeblockierung, Twitch-API-Zugriffe, Automatisierung, Datensammlung und eigene Chat-Features (Timestamps, Gruppierung, Kompakt) sowie eigene Player-Buttons — Twitch kann das selbst, doppelte Bedienelemente verwirren nur.
+
+## Ambient-Glow: warum aus der Akzentfarbe
+
+Die Videofarben lassen sich **in Firefox nicht auslesen**: Twitch liefert den Stream über MSE von einem fremden Host, der Canvas ist damit getaintet und `getImageData()` wirft `SecurityError`. Ein Farb-Sampling wäre dort tot. Der Glow ist deshalb ein reiner CSS-Layer im 12-px-Rahmen um den Player (`radial-gradient` mit der Akzentfarbe) — funktioniert überall, kostet keinen Frame und reagiert auf die Akzentfarbe.
 
 ## Einstellungen
 
-Gespeichert in `localStorage` unter `tnova.settings.v2` (pro Twitch-Origin). Das Panel schreibt sofort, ein Reload ist nicht nötig.
+Gespeichert in `localStorage` unter `tnova.settings.v3` (pro Twitch-Origin). Das Panel schreibt sofort, ein Reload ist nicht nötig.
 
 | Schlüssel | Default | Wirkung |
 |---|---|---|
 | `theme` | `aurora` | Palette: `aurora`, `midnight`, `mono` |
-| `accent` | `#8b5cf6` | Akzentfarbe (Send-Button, Fokus, Mentions, Glow-Kante) |
+| `accent` | `#8b5cf6` | Akzentfarbe (Glow, Send-Button, Fokus, Mentions, Slider) |
 | `radius` | `14` | Eckenradius in px (0–20) für Player, Chat, Karten |
-| `chat.grouping` | `true` | Folgezeilen gleicher Autoren enger |
-| `chat.compact` | `false` | In Folgezeilen den Namen ausblenden |
-| `player.glow` | `true` | Ambient-Glow aus Videofarben |
-| `player.speedControls` | `true` | Speed-Button in der Control-Bar |
-| `player.pipButton` | `true` | Picture-in-Picture-Button |
+| `glow` | `true` | Ambient-Glow im Rahmen um den Player |
 
 ## Selbsttest
 
@@ -63,7 +62,7 @@ Wenn etwas nicht greift, in der Konsole auf twitch.tv:
 __tnova.diag()
 ```
 
-Gibt Version, aktive Klassen, Player-Höhe/-Radius, Buttons, Chat-Zeilen, gespeicherte Settings und die Scan-Dauer aus — und schreibt eine Kurzfassung als Tabelle in die Konsole.
+Gibt Version, aktive Klassen, Player-Größe/-Radius/-Padding, Chat-Radius, gespeicherte Settings und `color-scheme` aus — plus eine Kurzfassung als Konsolen-Tabelle.
 
 ## Entwicklung
 
