@@ -44,6 +44,8 @@ html.tnova .persistent-player:fullscreen {
   padding: 0 !important;
   background: #000 !important;
   border-radius: 0 !important;
+  width: 100% !important;
+  max-height: 100vh !important;
 }
 
 html.tnova.tnova--fullscreen .video-player__container,
