@@ -17,6 +17,7 @@ const banner = `// ==UserScript==
 // @author       CRZX1337
 // @homepageURL  ${BASE}
 // @supportURL   ${BASE}/issues
+// @icon         https://raw.githubusercontent.com/${REPO}/main/docs/icon.svg
 // @match        https://www.twitch.tv/*
 // @match        https://twitch.tv/*
 // @run-at       document-start

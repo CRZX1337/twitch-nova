@@ -1,6 +1,6 @@
 {
   "name": "twitch-nova",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "type": "module",
   "description": "Moderner Look für twitch.tv: Theme, Player-Chrome und Chat — als Userscript.",
