@@ -15,7 +15,7 @@ Ein Userscript, das twitch.tv aufgeräumter und moderner aussehen lässt: eigene
 | Bereich | Änderung |
 |---|---|
 | Theme | Drei Paletten (Aurora, Midnight, Mono), freie Akzentfarbe, Radius-Regler — umgesetzt über Twitchs eigene CSS-Tokens |
-| Chrome | Top-Nav mit Blur, kompakte Höhe, Sidebar nur bei Hover, Karten mit Rahmen, ruhige Scrollbars, sichtbarer Fokusring |
+| Chrome | Top-Nav mit Blur und flacherer Höhe, Karten mit Rahmen, ruhige Scrollbars, sichtbarer Fokusring |
 | Chat | Zeilen-Rhythmus, Badges in einheitlicher Größe, Hover-Fläche, Mention-Highlight, gelöschte Nachrichten gedimmt, aufgeräumte Eingabezeile |
 | Chat-Extras | Timestamps (nur für neu eintreffende Zeilen), Gruppierung aufeinanderfolgender Nachrichten desselben Autors, optional kompakt ohne Wiederholung des Namens |
 | Player | Abgerundete Ecken + Schatten, Control-Bar mit Blur, Ambient-Glow aus den Videofarben, Speed-Button (0,5×–2×), PiP-Button |
@@ -38,7 +38,6 @@ Gespeichert in `localStorage` unter `tnova.settings.v1` (pro Twitch-Origin). Das
 | `player.speedControls` | `true` | Speed-Button in der Control-Bar |
 | `player.pipButton` | `true` | Picture-in-Picture-Button |
 | `layout.compactNav` | `true` | Top-Nav flacher |
-| `layout.sidebarHover` | `true` | Sidebar klappt bei Hover aus |
 
 ## Entwicklung
 

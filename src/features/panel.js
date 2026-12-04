@@ -29,7 +29,7 @@ export function mountPanel(state, { onSettings }) {
       <label class="row"><input type="checkbox" data-key="player.glow"> Ambient-Glow</label>
       <label class="row"><input type="checkbox" data-key="player.speedControls"> Speed-Button</label>
       <label class="row"><input type="checkbox" data-key="player.pipButton"> PiP-Button</label>
-      <label class="row"><input type="checkbox" data-key="layout.sidebarHover"> Sidebar nur bei Hover</label>
+      <label class="row"><input type="checkbox" data-key="layout.compactNav"> Kompakte Top-Nav</label>
       <footer>Alt + Shift + T</footer>`;
     document.body.appendChild(root);
 

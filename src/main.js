@@ -35,7 +35,6 @@ function applySettings(s) {
   cl.toggle('tnova--compact', !!s.chat.compact);
   cl.toggle('tnova--glow', !!s.player.glow);
   cl.toggle('tnova--compact-nav', !!s.layout.compactNav);
-  cl.toggle('tnova--hover-sidebar', !!s.layout.sidebarHover);
   HTML.style.setProperty('--tnova-accent', s.accent);
   HTML.style.setProperty('--tnova-radius', `${s.radius}px`);
   HTML.dataset.tnovaTheme = s.theme;

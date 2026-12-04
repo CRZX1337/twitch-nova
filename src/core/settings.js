@@ -20,7 +20,6 @@ export const DEFAULTS = {
   },
   layout: {
     compactNav: true,
-    sidebarHover: true,
   },
 };
 

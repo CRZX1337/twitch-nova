@@ -10,24 +10,16 @@ html.tnova [data-a-target="video-player"] {
   background: transparent !important;
 }
 
-/* Ambient-Glow: eigene Ebene hinter dem Player. Farbe kommt per CSS-Var aus JS.
-   Wichtig: Glow auf den Player-Wrapper (nicht auf den Container — der ist opak/schwarz). */
-/* Position NICHT anfassen: Twitch setzt .video-player selbst auf absolute/inset:0.
-   Ein eigenes position:relative kollabiert den Player auf Höhe 0. */
-html.tnova.tnova--glow [data-a-target="video-player"]::before {
-  content: "";
-  position: absolute;
-  inset: -14%;
-  z-index: 0;
-  background: var(--tnova-glow, transparent);
-  filter: blur(70px) saturate(150%);
-  opacity: 0.5;
-  pointer-events: none;
-  transition: background 900ms linear;
-}
+/* Ambient-Glow als Box-Shadow: folgt den abgerundeten Ecken und wird nicht vom
+   Player-Wrapper beschnitten. Farbe kommt als CSS-Var aus dem Canvas-Sampler.
+   Position NICHT anfassen: Twitch setzt .video-player selbst auf absolute/inset:0 —
+   ein eigenes position:relative kollabiert den Player auf Höhe 0. */
 html.tnova.tnova--glow .video-player__container {
-  position: relative;
-  z-index: 1; /* Video liegt über der Glow-Ebene */
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.04),
+    0 0 70px -12px var(--tnova-glow, transparent),
+    var(--tnova-shadow);
+  transition: box-shadow 900ms linear;
 }
 
 /* Controls-Bar */

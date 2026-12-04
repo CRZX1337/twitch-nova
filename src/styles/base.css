@@ -33,15 +33,6 @@ html.tnova .side-nav-section a:hover {
 html.tnova.tnova--compact-nav nav.top-nav { height: 44px; }
 html.tnova.tnova--compact-nav .top-nav__menu { padding-top: 0 !important; padding-bottom: 0 !important; }
 
-/* Sidebar nur bei Hover. Best effort: Twitchs Layout ist flex-basiert;
-   wenn es hier klemmt, Setting `layout.sidebarHover` auf false stellen. */
-html.tnova.tnova--hover-sidebar [data-test-selector="side-nav"] {
-  width: 50px;
-  overflow: hidden;
-  transition: width 160ms ease;
-}
-html.tnova.tnova--hover-sidebar [data-test-selector="side-nav"]:hover { width: 240px; }
-
 /* Scrollbars: Firefox-Syntax + WebKit-Fallback. */
 html.tnova * {
   scrollbar-width: thin;

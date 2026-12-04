@@ -50,14 +50,27 @@ html.tnova [data-a-target="chat-deleted-message-placeholder"] {
   opacity: 0.7;
 }
 
-/* Timestamps: nur wenn Settings es sagen (Klasse am html-Element). */
+/* Timestamps: schmale Spalte links. Absolut positioniert, weil eine Inline-::before
+   vor einem Block-Kind (die Chatzeile beginnt mit <div>) sonst auf eigener Zeile landet. */
+html.tnova.tnova--ts [data-a-target="chat-line-message"] {
+  position: relative;
+  padding-left: 36px;
+}
 html.tnova.tnova--ts [data-a-target="chat-line-message"][data-tnova-ts]::before {
   content: attr(data-tnova-ts);
-  font: 500 10px/1 var(--tnova-mono);
+  position: absolute;
+  left: 0;
+  top: 4px;
+  width: 30px;
+  text-align: right;
+  font: 500 9px/1.4 var(--tnova-mono);
   color: var(--tnova-muted);
-  opacity: 0.55;
-  margin-right: 6px;
-  vertical-align: 1px;
+  opacity: 0.4;
+  transition: opacity 120ms ease;
+  pointer-events: none;
+}
+html.tnova.tnova--ts [data-a-target="chat-line-message"]:hover::before {
+  opacity: 0.9;
 }
 
 /* Gruppierung: Folgezeilen gleicher Autoren enger, in Kompakt zusätzlich ohne Namen. */
