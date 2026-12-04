@@ -1,12 +1,11 @@
 // Einstellungen: Defaults, toleranter Merge, Persistenz in localStorage.
-export const STORAGE_KEY = 'tnova.settings.v3';
+export const STORAGE_KEY = 'tnova.settings.v4';
 
 export const DEFAULTS = {
-  version: 3,
-  theme: 'aurora', // 'aurora' | 'midnight' | 'mono'
+  version: 4,
   accent: '#8b5cf6',
   radius: 14, // px, 0..20
-  glow: true, // Ambient-Glow aus der Akzentfarbe
+  glow: true, // Ambient-Glow im Rahmen um den Player
 };
 
 const isObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);

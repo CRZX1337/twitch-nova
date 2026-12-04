@@ -32,9 +32,10 @@ Tampermonkey prüft das automatisch (Standard: täglich) und aktualisiert, sobal
 | Bereich | Änderung |
 |---|---|
 | Layout | Echter Rand um den Player (12 px zu Nav, Sidebar und Chat) — Twitch klebt ihn sonst bündig an alle Kanten. Chat wird zur eigenen Karte mit 14 px Radius. |
-| Theme | Drei Paletten (Aurora, Midnight, Mono), freie Akzentfarbe, Radius-Regler. Flächen/Text/Rahmen über Twitchs Tokens, Radien gezielt statt global. |
+| Theme | **Aus der Akzentfarbe abgeleitet**: Flächen, Rahmen und Sekundärtext bekommen den Farbton des Akzents (HSL), Tiefe bleibt dunkel. Ein Regler für Radius, kein Paletten-Dropdown mehr. |
 | Chrome | Top-Nav mit Blur und Haarlinie, Suchfeld als Pill, Sidebar-Hover, Karten mit Rahmen, dunkle Formularelemente (`color-scheme: dark`), ruhige Scrollbars, sichtbarer Fokusring |
 | Chat | Eigene Karte, Zeilen-Padding 4/8 px, Hover-Fläche, Mentions im Akzent, gelöschte Nachrichten gedimmt, Eingabe mit Fokusring, Send-Button im Akzent |
+| Popover | Twitchs eigene Menüs (Chat-Einstellungen, Player-Menü, Kontextmenüs) bekommen unsere Fläche, 12 px Radius und Akzent für aktive Einträge |
 | Player | 14 px Radius + Haarlinie, Ambient-Glow (Licht aus der Akzentfarbe im Rahmen), Control-Bar mit Blur und runden Buttons |
 
 **Bewusst nicht enthalten:** Werbeblockierung, Twitch-API-Zugriffe, Automatisierung, Datensammlung und eigene Chat-Features (Timestamps, Gruppierung, Kompakt) sowie eigene Player-Buttons — Twitch kann das selbst, doppelte Bedienelemente verwirren nur.
@@ -45,12 +46,13 @@ Die Videofarben lassen sich **in Firefox nicht auslesen**: Twitch liefert den St
 
 ## Einstellungen
 
-Gespeichert in `localStorage` unter `tnova.settings.v3` (pro Twitch-Origin). Das Panel schreibt sofort, ein Reload ist nicht nötig.
+**Wo:** unten rechts im Chat auf das Zahnrad (Chat-Einstellungen) — ganz unten im Popover steht die Sektion „Twitch Nova“. Kein schwebender Button mehr. `Alt`+`Shift`+`T` öffnet dasselbe Popover.
+
+Gespeichert in `localStorage` unter `tnova.settings.v4` (pro Twitch-Origin). Änderungen greifen sofort.
 
 | Schlüssel | Default | Wirkung |
 |---|---|---|
-| `theme` | `aurora` | Palette: `aurora`, `midnight`, `mono` |
-| `accent` | `#8b5cf6` | Akzentfarbe (Glow, Send-Button, Fokus, Mentions, Slider) |
+| `accent` | `#8b5cf6` | Akzentfarbe — bestimmt auch den Farbton aller Flächen |
 | `radius` | `14` | Eckenradius in px (0–20) für Player, Chat, Karten |
 | `glow` | `true` | Ambient-Glow im Rahmen um den Player |
 

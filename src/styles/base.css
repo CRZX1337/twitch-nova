@@ -1,4 +1,4 @@
-/* Seiten-Chrome: Nav, Sidebar, Karten, Scrollbars, Fokus. */
+/* Seiten-Chrome: Nav, Sidebar, Karten, Popover/Menüs, Scrollbars, Fokus. */
 
 html.tnova,
 html.tnova body {
@@ -20,7 +20,6 @@ html.tnova .top-nav__menu {
   border: 0 !important;
 }
 
-/* Suchfeld: ruhiger Pill statt harter Kasten */
 html.tnova [data-a-target="nav-search-box"] input {
   background: var(--tnova-surface) !important;
   border: 1px solid var(--tnova-border) !important;
@@ -43,13 +42,12 @@ html.tnova [data-test-selector="side-nav"] a {
   border-radius: var(--tnova-radius-sm);
   transition: background 120ms ease, color 120ms ease;
 }
-
 html.tnova [data-test-selector="side-nav"] a:hover {
   background: var(--tnova-hover) !important;
   color: var(--tnova-text) !important;
 }
 
-/* ---------- Karten auf der Kanalseite ---------- */
+/* ---------- Karten ---------- */
 html.tnova .channel-root__info,
 html.tnova .channel-info-content,
 html.tnova .about-section__panel--content,
@@ -58,8 +56,44 @@ html.tnova .community-highlight {
   border: 1px solid var(--tnova-border) !important;
   border-radius: var(--tnova-radius) !important;
 }
-
 html.tnova .channel-root__info { margin-top: var(--tnova-gap); }
+
+/* ---------- Popover & Menüs (Chat-Einstellungen, Player-Menü, Kontextmenüs) ----------
+   Twitch nutzt dafür Balloons mit hartem Grau (rgb(50,50,57)) und 6px Radius. */
+html.tnova [data-a-target$="-balloon"],
+html.tnova .chat-settings__popover,
+html.tnova .player-settings-menu,
+html.tnova [data-a-target="player-settings-menu"],
+html.tnova [role="menu"] {
+  background: var(--tnova-elevated) !important;
+  border: 1px solid var(--tnova-border) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--tnova-shadow) !important;
+  overflow: hidden;
+}
+
+html.tnova [data-a-target$="-balloon"] button,
+html.tnova [role="menu"] button,
+html.tnova [role="menuitem"],
+html.tnova [role="menuitemradio"] {
+  border-radius: var(--tnova-radius-sm);
+}
+html.tnova [role="menu"] button:hover,
+html.tnova [role="menuitem"]:hover,
+html.tnova [role="menuitemradio"]:hover,
+html.tnova [data-a-target$="-balloon"] button:hover {
+  background: var(--tnova-hover) !important;
+}
+html.tnova [role="menuitemradio"][aria-checked="true"],
+html.tnova [role="menuitemcheckbox"][aria-checked="true"] {
+  color: var(--tnova-accent) !important;
+}
+
+/* Trennlinien in Balloons */
+html.tnova [data-a-target$="-balloon"] hr,
+html.tnova .chat-settings__popover hr {
+  border-color: var(--tnova-border);
+}
 
 /* ---------- Scrollbars ---------- */
 html.tnova * {
@@ -80,7 +114,6 @@ html.tnova :focus-visible {
   outline: 2px solid var(--tnova-accent) !important;
   outline-offset: 2px !important;
 }
-
 html.tnova ::selection {
   background: var(--tnova-accent-soft);
   color: var(--tnova-text);

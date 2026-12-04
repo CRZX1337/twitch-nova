@@ -1,15 +1,17 @@
-/* Design-Tokens. Paletten setzen dieselben Variablen; Umschalten = Klassenwechsel. */
+/* Design-Tokens. Die Werte werden zur Laufzeit aus der Akzentfarbe abgeleitet
+   (src/core/theme.js) und inline auf <html> gesetzt; die Werte hier sind der
+   Fallback für den ersten Frame und für den Fall, dass JS-Variablen fehlen. */
 html.tnova {
-  --tnova-bg: #0c0b13;
-  --tnova-bg-alt: #121019;
-  --tnova-surface: #16141f;
-  --tnova-surface-2: #1d1a29;
-  --tnova-elevated: #241f33;
+  --tnova-bg: hsl(258 12% 6%);
+  --tnova-bg-alt: hsl(258 12% 9%);
+  --tnova-surface: hsl(258 10% 12%);
+  --tnova-surface-2: hsl(258 9% 16%);
+  --tnova-elevated: hsl(258 10% 20%);
   --tnova-hover: rgb(255 255 255 / 0.05);
-  --tnova-text: #f1f0f7;
-  --tnova-muted: #aaa8bf;
-  --tnova-border: rgb(255 255 255 / 0.07);
-  --tnova-border-strong: rgb(255 255 255 / 0.12);
+  --tnova-text: #f2f1f7;
+  --tnova-muted: hsl(258 6% 68%);
+  --tnova-border: hsl(258 24% 34% / 0.3);
+  --tnova-border-strong: rgb(255 255 255 / 0.14);
   --tnova-accent: #8b5cf6;
   --tnova-accent-soft: color-mix(in srgb, var(--tnova-accent) 18%, transparent);
   --tnova-radius: 14px;
@@ -18,31 +20,7 @@ html.tnova {
   --tnova-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
   --tnova-shadow: 0 24px 60px -30px rgb(0 0 0 / 0.9);
   --tnova-gap: 12px;
-}
 
-html.tnova.tnova--theme-midnight {
-  --tnova-bg: #06070c;
-  --tnova-bg-alt: #0b0d15;
-  --tnova-surface: #10131d;
-  --tnova-surface-2: #161a27;
-  --tnova-elevated: #1c2131;
-  --tnova-text: #e9ecf5;
-  --tnova-muted: #8a93a8;
-}
-
-html.tnova.tnova--theme-mono {
-  --tnova-bg: #0b0b0b;
-  --tnova-bg-alt: #101010;
-  --tnova-surface: #151515;
-  --tnova-surface-2: #1b1b1b;
-  --tnova-elevated: #222;
-  --tnova-text: #f2f2f2;
-  --tnova-muted: #9a9a9a;
-}
-
-/* Twitch-Tokens: nur Flächen, Text und Rahmen — NICHT die globalen Radien,
-   sonst werden alle Twitch-Buttons und Inputs uniform gequetscht. */
-html.tnova {
   color-scheme: dark;
   --color-background-body: var(--tnova-bg) !important;
   --color-background-base: var(--tnova-bg-alt) !important;
