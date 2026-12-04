@@ -8,6 +8,10 @@ Ein Userscript, das twitch.tv aufgeräumter und moderner aussehen lässt: eigene
 2. `dist/twitch-nova.user.js` öffnen — Tampermonkey bietet die Installation an. Alternativ: Dashboard → „+“ → Inhalt der Datei einfügen → Speichern.
 3. twitch.tv neu laden. Unten rechts erscheint ein kleiner „N“-Knopf.
 
+> **Auto-Update:** `@updateURL`/`@downloadURL` im Header zeigen auf `github.com/USER/twitch-nova`. Nach dem Anlegen eines eigenen Repos `USER` in `build.mjs` ersetzen und neu bauen — sonst schlägt nur die Update-Prüfung fehl, das Skript läuft trotzdem.
+
+![Vorschau](docs/preview.png)
+
 **Tastenkürzel:** `Alt + Shift + T` öffnet/schließt das Einstellungs-Panel.
 
 ## Was es macht
