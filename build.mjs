@@ -5,14 +5,18 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 const pkg = JSON.parse(await readFile(new URL('./package.json', import.meta.url), 'utf8'));
 const watch = process.argv.includes('--watch');
 
-const RAW = 'https://raw.githubusercontent.com/USER/twitch-nova/main/dist/twitch-nova.user.js';
+const REPO = 'CRZX1337/twitch-nova';
+const BASE = `https://github.com/${REPO}`;
+const RAW = `https://raw.githubusercontent.com/${REPO}/main/dist/twitch-nova.user.js`;
 
 const banner = `// ==UserScript==
 // @name         Twitch Nova
-// @namespace    https://github.com/USER/twitch-nova
+// @namespace    ${BASE}
 // @version      ${pkg.version}
 // @description  ${pkg.description}
-// @author       gsens
+// @author       CRZX1337
+// @homepageURL  ${BASE}
+// @supportURL   ${BASE}/issues
 // @match        https://www.twitch.tv/*
 // @match        https://twitch.tv/*
 // @run-at       document-start

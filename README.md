@@ -1,14 +1,27 @@
 # Twitch Nova
 
+[![build](https://github.com/CRZX1337/twitch-nova/actions/workflows/build.yml/badge.svg)](https://github.com/CRZX1337/twitch-nova/actions/workflows/build.yml)
+[![install](https://img.shields.io/badge/install-userscript-8b5cf6)](https://raw.githubusercontent.com/CRZX1337/twitch-nova/main/dist/twitch-nova.user.js)
+[![version](https://img.shields.io/github/package-json/v/CRZX1337/twitch-nova)](package.json)
+[![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 Ein Userscript, das twitch.tv aufgeräumter und moderner aussehen lässt: eigene Farbpalette, ruhigeres Seiten-Chrome, ein aufgeräumter Player mit Ambient-Glow und ein Chat mit Timestamps und Gruppierung. Läuft in **Firefox** (Tampermonkey oder Violentmonkey), ohne Signierung und ohne Store.
 
 ## Installation
 
 1. [Tampermonkey](https://addons.mozilla.org/firefox/addon/tampermonkey/) oder [Violentmonkey](https://addons.mozilla.org/firefox/addon/violentmonkey/) installieren.
-2. `dist/twitch-nova.user.js` öffnen — Tampermonkey bietet die Installation an. Alternativ: Dashboard → „+“ → Inhalt der Datei einfügen → Speichern.
+2. **[twitch-nova.user.js installieren](https://raw.githubusercontent.com/CRZX1337/twitch-nova/main/dist/twitch-nova.user.js)** — Tampermonkey zeigt den Installationsdialog. Alternativ die Datei `dist/twitch-nova.user.js` aus diesem Repo öffnen.
 3. twitch.tv neu laden. Unten rechts erscheint ein kleiner „N“-Knopf.
 
-> **Auto-Update:** `@updateURL`/`@downloadURL` im Header zeigen auf `github.com/USER/twitch-nova`. Nach dem Anlegen eines eigenen Repos `USER` in `build.mjs` ersetzen und neu bauen — sonst schlägt nur die Update-Prüfung fehl, das Skript läuft trotzdem.
+### Auto-Update
+
+Der Header enthält `@updateURL` und `@downloadURL` auf
+`raw.githubusercontent.com/CRZX1337/twitch-nova/main/dist/twitch-nova.user.js`.
+Tampermonkey prüft das automatisch (Standard: täglich) und aktualisiert, sobald `@version` steigt.
+
+- **Wichtig:** Damit ein Update ankommt, muss `version` in `package.json` erhöht werden. Kurzform: `npm version patch` (oder `minor` / `major`), dann bauen und pushen.
+- Jeder Push auf `main`, der `src/` betrifft, lässt GitHub Actions (`npm test` + `npm run build`) das `dist/` neu bauen und committen — die installierte Kopie bleibt so auf dem Stand der Quellen.
+- Wer eine bestimmte Version will: `https://raw.githubusercontent.com/CRZX1337/twitch-nova/v1.0.0/dist/twitch-nova.user.js`.
 
 ![Vorschau](docs/preview.png)
 
