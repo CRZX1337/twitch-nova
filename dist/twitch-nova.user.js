@@ -1,11 +1,12 @@
 // ==UserScript==
 // @name         Twitch Nova
 // @namespace    https://github.com/CRZX1337/twitch-nova
-// @version      1.0.1
+// @version      1.0.2
 // @description  Moderner Look für twitch.tv: Theme, Player-Chrome und Chat — als Userscript.
 // @author       CRZX1337
 // @homepageURL  https://github.com/CRZX1337/twitch-nova
 // @supportURL   https://github.com/CRZX1337/twitch-nova/issues
+// @icon         https://raw.githubusercontent.com/CRZX1337/twitch-nova/main/docs/icon.svg
 // @match        https://www.twitch.tv/*
 // @match        https://twitch.tv/*
 // @run-at       document-start
