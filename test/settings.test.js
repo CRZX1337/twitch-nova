@@ -9,8 +9,8 @@ test('mergeSettings ignoriert unbekannte Keys', () => {
 });
 
 test('mergeSettings merged verschachtelt und lässt Defaults stehen', () => {
-  const out = mergeSettings(DEFAULTS, { chat: { timestamps: false } });
-  assert.equal(out.chat.timestamps, false);
+  const out = mergeSettings(DEFAULTS, { chat: { compact: true } });
+  assert.equal(out.chat.compact, true);
   assert.equal(out.chat.grouping, DEFAULTS.chat.grouping);
 });
 

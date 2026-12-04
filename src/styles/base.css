@@ -1,4 +1,5 @@
-/* Seiten-Chrome: Flächen mit eingebackener Farbe, Scrollbars, Typo, Fokus. */
+/* Seiten-Chrome: Nav, Sidebar, Karten, Scrollbars, Fokus. */
+
 html.tnova,
 html.tnova body {
   background: var(--tnova-bg) !important;
@@ -7,33 +8,60 @@ html.tnova body {
   -webkit-font-smoothing: antialiased;
 }
 
-html.tnova .top-nav__menu,
+/* ---------- Top-Nav ---------- */
 html.tnova nav.top-nav {
-  background: color-mix(in srgb, var(--tnova-bg) 82%, transparent) !important;
-  backdrop-filter: blur(14px) saturate(140%);
+  background: color-mix(in srgb, var(--tnova-bg) 88%, transparent) !important;
+  backdrop-filter: blur(16px) saturate(150%);
   border-bottom: 1px solid var(--tnova-border);
 }
 
+html.tnova .top-nav__menu {
+  background: transparent !important;
+  border: 0 !important;
+}
+
+/* Suchfeld: ruhiger Pill statt harter Kasten */
+html.tnova [data-a-target="nav-search-box"] input {
+  background: var(--tnova-surface) !important;
+  border: 1px solid var(--tnova-border) !important;
+  border-radius: 999px !important;
+  color: var(--tnova-text) !important;
+}
+html.tnova [data-a-target="nav-search-box"] input:focus {
+  border-color: var(--tnova-accent) !important;
+  box-shadow: 0 0 0 3px var(--tnova-accent-soft) !important;
+  background: var(--tnova-surface-2) !important;
+}
+
+/* ---------- Sidebar ---------- */
+html.tnova [data-test-selector="side-nav"] {
+  background: var(--tnova-bg) !important;
+  border-right: 1px solid var(--tnova-border);
+}
+
+html.tnova [data-test-selector="side-nav"] a {
+  border-radius: var(--tnova-radius-sm);
+  transition: background 120ms ease, color 120ms ease;
+}
+
+html.tnova [data-test-selector="side-nav"] a:hover {
+  background: var(--tnova-hover) !important;
+  color: var(--tnova-text) !important;
+}
+
+/* ---------- Karten auf der Kanalseite ---------- */
 html.tnova .channel-root__info,
 html.tnova .channel-info-content,
 html.tnova .about-section__panel--content,
 html.tnova .community-highlight {
   background: var(--tnova-surface) !important;
-  border: 1px solid var(--tnova-border);
-  border-radius: var(--tnova-radius);
+  border: 1px solid var(--tnova-border) !important;
+  border-radius: var(--tnova-radius) !important;
 }
 
-html.tnova [data-test-selector="side-nav"] .side-nav-card__link:hover,
-html.tnova .side-nav-section a:hover {
-  background: var(--tnova-hover) !important;
-  border-radius: var(--tnova-radius-sm);
-}
+html.tnova .channel-root__info { margin-top: var(--tnova-gap); }
 
-/* Kompakte Top-Nav */
-html.tnova.tnova--compact-nav nav.top-nav { height: 44px; }
-html.tnova.tnova--compact-nav .top-nav__menu { padding-top: 0 !important; padding-bottom: 0 !important; }
-
-/* Scrollbars: Firefox-Syntax + WebKit-Fallback. */
+/* ---------- Scrollbars ---------- */
 html.tnova * {
   scrollbar-width: thin;
   scrollbar-color: var(--tnova-surface-2) transparent;
@@ -45,9 +73,15 @@ html.tnova *::-webkit-scrollbar-thumb {
   border: 2px solid transparent;
   background-clip: content-box;
 }
+html.tnova *::-webkit-scrollbar-track { background: transparent; }
 
-/* Sichtbarer, aber ruhiger Fokusring (Twitch setzt teils outline:none). */
+/* ---------- Fokus + Auswahl ---------- */
 html.tnova :focus-visible {
   outline: 2px solid var(--tnova-accent) !important;
   outline-offset: 2px !important;
+}
+
+html.tnova ::selection {
+  background: var(--tnova-accent-soft);
+  color: var(--tnova-text);
 }

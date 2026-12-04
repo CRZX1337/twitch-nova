@@ -1,4 +1,4 @@
-// Player-Helfer: reine Funktionen plus zwei DOM-Mounter (Glow-Loop, Zusatzbuttons).
+// Player-Helfer: Speed-Zyklus, Glow-Sampler, Zusatzbuttons.
 export const SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
 
 export function nextSpeed(current) {
@@ -61,7 +61,7 @@ export function startGlow(video, host, { fps = 4 } = {}) {
   return stop;
 }
 
-// Fügt Speed- und PiP-Button in die Controls-Bar ein (idempotent).
+// Fügt Speed- und PiP-Button in die Control-Bar ein (idempotent).
 export function mountPlayerExtras(video, controls, opts = {}) {
   if (!video || !controls) return false;
   if (controls.querySelector('[data-tnova-btn="speed"]')) return true;
@@ -90,6 +90,10 @@ export function mountPlayerExtras(video, controls, opts = {}) {
       video.playbackRate = nextSpeed(video.playbackRate || 1);
       btn.textContent = formatSpeed(video.playbackRate);
     });
+    // Wenn Twitch selbst die Rate ändert (Settings-Menü), Label nachziehen.
+    video.addEventListener('ratechange', () => {
+      speedBtn.textContent = formatSpeed(video.playbackRate);
+    });
     anchor.appendChild(speedBtn);
   }
 
@@ -102,6 +106,8 @@ export function mountPlayerExtras(video, controls, opts = {}) {
         console.warn('[Twitch Nova] PiP nicht möglich', err);
       }
     });
+    video.addEventListener('enterpictureinpicture', () => { pipBtn.dataset.active = '1'; });
+    video.addEventListener('leavepictureinpicture', () => { delete pipBtn.dataset.active; });
     anchor.appendChild(pipBtn);
   }
 

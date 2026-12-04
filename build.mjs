@@ -35,6 +35,7 @@ const options = {
   target: ['firefox115'],
   outfile: 'dist/twitch-nova.user.js',
   banner: { js: banner },
+  define: { __TNOVA_VERSION__: JSON.stringify(pkg.version) },
   loader: { '.css': 'text' }, // CSS als String importieren
   legalComments: 'none',
   logLevel: 'info',

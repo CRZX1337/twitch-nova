@@ -31,30 +31,39 @@ Tampermonkey prüft das automatisch (Standard: täglich) und aktualisiert, sobal
 
 | Bereich | Änderung |
 |---|---|
-| Theme | Drei Paletten (Aurora, Midnight, Mono), freie Akzentfarbe, Radius-Regler — umgesetzt über Twitchs eigene CSS-Tokens |
-| Chrome | Top-Nav mit Blur und flacherer Höhe, Karten mit Rahmen, ruhige Scrollbars, sichtbarer Fokusring |
-| Chat | Zeilen-Rhythmus, Badges in einheitlicher Größe, Hover-Fläche, Mention-Highlight, gelöschte Nachrichten gedimmt, aufgeräumte Eingabezeile |
-| Chat-Extras | Timestamps (nur für neu eintreffende Zeilen), Gruppierung aufeinanderfolgender Nachrichten desselben Autors, optional kompakt ohne Wiederholung des Namens |
-| Player | Abgerundete Ecken + Schatten, Control-Bar mit Blur, Ambient-Glow aus den Videofarben, Speed-Button (0,5×–2×), PiP-Button |
+| Layout | Echter Rand um den Player (12 px zu Nav, Sidebar und Chat) — Twitch klebt ihn sonst bündig an alle Kanten. Chat wird zur eigenen Karte mit 14 px Radius. |
+| Theme | Drei Paletten (Aurora, Midnight, Mono), freie Akzentfarbe, Radius-Regler. Flächen/Text/Rahmen über Twitchs Tokens, Radien gezielt statt global. |
+| Chrome | Top-Nav mit Blur und Haarlinie, Suchfeld als Pill, Sidebar-Hover, Karten mit Rahmen, dunkle Formularelemente (`color-scheme: dark`), ruhige Scrollbars, sichtbarer Fokusring |
+| Chat | Eigene Karte, Zeilen-Padding 4/8 px, Hover-Fläche, Mentions im Akzent, gelöschte Nachrichten gedimmt, Eingabe mit Fokusring, Send-Button im Akzent |
+| Chat-Extras | Gruppierung aufeinanderfolgender Nachrichten desselben Autors, optional kompakt ohne Namenswiederholung |
+| Player | 14 px Radius + Haarlinie, Ambient-Glow aus den Videofarben, Control-Bar mit Blur und runden Buttons, Speed-Button (0,5×–2×), PiP-Button |
 
-**Bewusst nicht enthalten:** Werbeblockierung, Twitch-API-Zugriffe, Automatisierung, Datensammlung. Das Skript ändert ausschließlich Darstellung und fügt zwei eigene Player-Buttons hinzu.
+**Bewusst nicht enthalten:** Werbeblockierung, Twitch-API-Zugriffe, Automatisierung, Datensammlung, eigene Timestamps (Twitch hat die Chat-Zeit selbst). Das Skript ändert Darstellung und fügt zwei Player-Buttons hinzu.
 
 ## Einstellungen
 
-Gespeichert in `localStorage` unter `tnova.settings.v1` (pro Twitch-Origin). Das Panel schreibt sofort, ein Reload ist nicht nötig.
+Gespeichert in `localStorage` unter `tnova.settings.v2` (pro Twitch-Origin). Das Panel schreibt sofort, ein Reload ist nicht nötig.
 
 | Schlüssel | Default | Wirkung |
 |---|---|---|
 | `theme` | `aurora` | Palette: `aurora`, `midnight`, `mono` |
-| `accent` | `#7c5cff` | Akzentfarbe (Buttons, Fokus, Mentions) |
-| `radius` | `12` | Eckenradius in px (0–20) |
-| `chat.timestamps` | `true` | Uhrzeit links vor jeder neuen Zeile |
+| `accent` | `#8b5cf6` | Akzentfarbe (Send-Button, Fokus, Mentions, Glow-Kante) |
+| `radius` | `14` | Eckenradius in px (0–20) für Player, Chat, Karten |
 | `chat.grouping` | `true` | Folgezeilen gleicher Autoren enger |
 | `chat.compact` | `false` | In Folgezeilen den Namen ausblenden |
 | `player.glow` | `true` | Ambient-Glow aus Videofarben |
 | `player.speedControls` | `true` | Speed-Button in der Control-Bar |
 | `player.pipButton` | `true` | Picture-in-Picture-Button |
-| `layout.compactNav` | `true` | Top-Nav flacher |
+
+## Selbsttest
+
+Wenn etwas nicht greift, in der Konsole auf twitch.tv:
+
+```js
+__tnova.diag()
+```
+
+Gibt Version, aktive Klassen, Player-Höhe/-Radius, Buttons, Chat-Zeilen, gespeicherte Settings und die Scan-Dauer aus — und schreibt eine Kurzfassung als Tabelle in die Konsole.
 
 ## Entwicklung
 

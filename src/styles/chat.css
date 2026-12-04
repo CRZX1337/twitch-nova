@@ -1,16 +1,39 @@
-/* Chat: Rhythmus, Typo, Hover, Zustände. Timestamps/Gruppen kommen aus Attributen. */
-html.tnova .chat-shell,
-html.tnova [data-test-selector="chat-room-component-layout"] {
-  background: linear-gradient(180deg, var(--tnova-bg-alt), var(--tnova-bg));
-  border-left: 1px solid var(--tnova-border);
+/* Chat: eigene Karte, ruhige Zeilen, klare Zustände. */
+
+html.tnova .chat-shell {
+  background: var(--tnova-surface) !important;
+  border: 1px solid var(--tnova-border) !important;
+  border-radius: var(--tnova-radius) !important;
+  overflow: hidden;
+  margin-top: var(--tnova-gap);
+  margin-bottom: var(--tnova-gap);
+  height: calc(100% - var(--tnova-gap) * 2) !important;
 }
 
+html.tnova [data-test-selector="chat-room-component-layout"] {
+  background: transparent !important;
+  border: 0 !important;
+}
+
+/* Kopfzeile mit Trennlinie */
+html.tnova .chat-room__header,
+html.tnova [data-test-selector="chat-room-header-label"] {
+  border-bottom: 1px solid var(--tnova-border);
+}
+html.tnova [data-test-selector="chat-room-header-label"] {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* Zeilen */
+html.tnova .chat-scrollable-area__message-container { padding: 6px 8px; }
+
 html.tnova [data-a-target="chat-line-message"] {
-  padding: 3px 10px;
-  margin: 1px 6px;
+  padding: 4px 8px;
+  margin: 0;
   border-radius: var(--tnova-radius-sm);
-  transition: background 120ms ease;
-  line-height: 1.45;
+  line-height: 1.5;
+  transition: background 100ms ease;
 }
 
 html.tnova [data-a-target="chat-line-message"]:hover {
@@ -20,29 +43,31 @@ html.tnova [data-a-target="chat-line-message"]:hover {
 html.tnova .chat-line__username,
 html.tnova .chat-author__display-name {
   font-weight: 600;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.005em;
 }
 
 html.tnova .chat-badge {
   height: 16px;
   width: 16px;
-  border-radius: 4px;
+  border-radius: 3px;
   vertical-align: middle;
 }
 
-html.tnova [data-a-target="chat-line-message-body"] {
-  font-size: 13px;
-}
+html.tnova [data-a-target="chat-line-message-body"] { font-size: 13px; }
 
+html.tnova [data-a-target="chat-line-message-body"] .text-fragment { line-height: 1.5; }
+
+/* Mentions */
 html.tnova .mention-fragment,
 html.tnova [data-a-target="chat-message-mention"] {
   background: var(--tnova-accent-soft);
   color: var(--tnova-accent);
-  border-radius: 4px;
-  padding: 0 3px;
+  border-radius: 5px;
+  padding: 0 4px;
   font-weight: 600;
 }
 
+/* Gelöschte Nachrichten */
 html.tnova .chat-line__message--deleted-notice,
 html.tnova [data-a-target="chat-deleted-message-placeholder"] {
   color: var(--tnova-muted);
@@ -50,50 +75,33 @@ html.tnova [data-a-target="chat-deleted-message-placeholder"] {
   opacity: 0.7;
 }
 
-/* Timestamps: schmale Spalte links. Absolut positioniert, weil eine Inline-::before
-   vor einem Block-Kind (die Chatzeile beginnt mit <div>) sonst auf eigener Zeile landet. */
-html.tnova.tnova--ts [data-a-target="chat-line-message"] {
-  position: relative;
-  padding-left: 36px;
-}
-html.tnova.tnova--ts [data-a-target="chat-line-message"][data-tnova-ts]::before {
-  content: attr(data-tnova-ts);
-  position: absolute;
-  left: 0;
-  top: 4px;
-  width: 30px;
-  text-align: right;
-  font: 500 9px/1.4 var(--tnova-mono);
-  color: var(--tnova-muted);
-  opacity: 0.4;
-  transition: opacity 120ms ease;
-  pointer-events: none;
-}
-html.tnova.tnova--ts [data-a-target="chat-line-message"]:hover::before {
-  opacity: 0.9;
-}
-
-/* Gruppierung: Folgezeilen gleicher Autoren enger, in Kompakt zusätzlich ohne Namen. */
-html.tnova.tnova--group [data-tnova-group="cont"] {
-  padding-top: 0;
-  margin-top: 0;
-}
+/* Gruppierung: Folgezeilen gleicher Autoren enger; in Kompakt ohne Namen */
+html.tnova.tnova--group [data-tnova-group="cont"] { padding-top: 1px; }
 html.tnova.tnova--group.tnova--compact [data-tnova-group="cont"] .chat-line__username-container {
   display: none;
 }
 
-/* Eingabezeile */
-html.tnova .chat-wysiwyg-input-box,
-html.tnova [data-test-selector="chat-input"] {
-  background: var(--tnova-surface) !important;
+/* Eingabe */
+html.tnova .chat-wysiwyg-input-box {
+  background: var(--tnova-surface-2) !important;
   border: 1px solid var(--tnova-border) !important;
-  border-radius: calc(var(--tnova-radius) * 0.8) !important;
+  border-radius: 12px !important;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
 }
-html.tnova [data-test-selector="chat-input"]:focus-within {
+
+html.tnova .chat-wysiwyg-input-box:focus-within {
   border-color: var(--tnova-accent) !important;
   box-shadow: 0 0 0 3px var(--tnova-accent-soft);
 }
+
+html.tnova [data-test-selector="chat-input"] { color: var(--tnova-text) !important; }
+
 html.tnova [data-a-target="chat-send-button"] {
-  border-radius: calc(var(--tnova-radius) * 0.6);
+  border-radius: 10px !important;
   background: var(--tnova-accent) !important;
+  color: #fff !important;
+  font-weight: 600;
+}
+html.tnova [data-a-target="chat-send-button"]:hover {
+  filter: brightness(1.08);
 }

@@ -1,77 +1,137 @@
+/* Einstellungs-Panel: eigener Layer über der Seite, 8px-Raster. */
+
 #tnova-fab {
   position: fixed;
-  right: 18px;
-  bottom: 18px;
+  right: 16px;
+  bottom: 16px;
   z-index: 2147483000;
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   border-radius: 999px;
-  border: 1px solid var(--tnova-border, rgb(255 255 255 / 0.12));
-  background: var(--tnova-surface-2, #1e1c2e);
-  color: var(--tnova-text, #eef0f8);
-  font: 700 14px/1 var(--tnova-font, sans-serif);
+  border: 1px solid var(--tnova-border-strong, rgb(255 255 255 / 0.14));
+  background: var(--tnova-surface-2, #1d1a29);
+  color: var(--tnova-text, #f1f0f7);
+  font: 700 13px/1 var(--tnova-font, sans-serif);
   cursor: pointer;
-  opacity: 0.35;
-  transition: opacity 150ms ease, transform 150ms ease;
+  opacity: 0.4;
+  transition: opacity 150ms ease, transform 150ms ease, border-color 150ms ease;
 }
-#tnova-fab:hover { opacity: 1; transform: scale(1.06); }
+#tnova-fab:hover {
+  opacity: 1;
+  transform: scale(1.05);
+  border-color: var(--tnova-accent, #8b5cf6);
+}
 
 #tnova-panel {
   position: fixed;
-  right: 18px;
-  bottom: 70px;
+  right: 16px;
+  bottom: 64px;
   z-index: 2147483001;
-  width: 288px;
-  max-height: min(72vh, 480px);
+  width: 280px;
+  max-height: min(72vh, 470px);
   overflow-y: auto;
-  padding: 14px;
-  border-radius: 14px;
-  border: 1px solid var(--tnova-border, rgb(255 255 255 / 0.1));
-  background: color-mix(in srgb, var(--tnova-surface, #171624) 92%, transparent);
-  backdrop-filter: blur(18px);
-  color: var(--tnova-text, #eef0f8);
-  font: 500 12px/1.4 var(--tnova-font, sans-serif);
-  box-shadow: 0 24px 60px rgb(0 0 0 / 0.5);
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--tnova-border-strong, rgb(255 255 255 / 0.12));
+  background: color-mix(in srgb, var(--tnova-surface, #16141f) 94%, transparent);
+  backdrop-filter: blur(20px) saturate(140%);
+  color: var(--tnova-text, #f1f0f7);
+  font: 500 12px/1.45 var(--tnova-font, sans-serif);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.55);
+  scrollbar-width: thin;
 }
 #tnova-panel[hidden] { display: none; }
+
 #tnova-panel header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-bottom: 10px;
-  font-size: 13px;
+  justify-content: space-between;
+  margin-bottom: 14px;
 }
+#tnova-panel header strong { font-size: 13px; letter-spacing: 0.01em; }
 #tnova-panel header button {
-  background: none;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
   border: 0;
-  color: inherit;
-  font-size: 18px;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--tnova-muted, #9c9ab0);
+  font-size: 16px;
+  line-height: 1;
   cursor: pointer;
 }
-#tnova-panel label {
-  display: grid;
-  gap: 4px;
-  margin-bottom: 10px;
-  color: var(--tnova-muted, #a2a6bd);
+#tnova-panel header button:hover {
+  background: var(--tnova-hover, rgb(255 255 255 / 0.06));
+  color: var(--tnova-text, #f1f0f7);
 }
-#tnova-panel label.row {
+
+#tnova-panel .tnova-section {
+  margin: 0 0 12px;
+  padding: 0 0 12px;
+  border-bottom: 1px solid var(--tnova-border, rgb(255 255 255 / 0.07));
+}
+#tnova-panel .tnova-section:last-of-type { border-bottom: 0; padding-bottom: 0; }
+
+#tnova-panel .tnova-label {
   display: flex;
   align-items: center;
-  gap: 8px;
-  color: var(--tnova-text, #eef0f8);
+  justify-content: space-between;
+  margin-bottom: 6px;
+  color: var(--tnova-muted, #9c9ab0);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
+
 #tnova-panel select,
 #tnova-panel input[type="color"] {
   width: 100%;
-  height: 30px;
-  border-radius: 8px;
-  border: 1px solid var(--tnova-border, rgb(255 255 255 / 0.1));
-  background: var(--tnova-surface-2, #1e1c2e);
+  height: 32px;
+  border-radius: 9px;
+  border: 1px solid var(--tnova-border, rgb(255 255 255 / 0.07));
+  background: var(--tnova-surface-2, #1d1a29);
   color: inherit;
+  font: inherit;
+  cursor: pointer;
 }
+#tnova-panel select { padding: 0 8px; }
+#tnova-panel input[type="color"] { padding: 3px; }
+
+#tnova-panel input[type="range"] {
+  width: 100%;
+  height: 4px;
+  accent-color: var(--tnova-accent, #8b5cf6);
+  cursor: pointer;
+}
+
+#tnova-panel .tnova-toggle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 0;
+  color: var(--tnova-text, #f1f0f7);
+  cursor: pointer;
+}
+#tnova-panel .tnova-toggle input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--tnova-accent, #8b5cf6);
+  cursor: pointer;
+}
+
 #tnova-panel footer {
-  margin-top: 6px;
-  color: var(--tnova-muted, #a2a6bd);
+  margin-top: 10px;
+  color: var(--tnova-muted, #9c9ab0);
   font-size: 10px;
-  text-align: right;
+  display: flex;
+  justify-content: space-between;
+}
+#tnova-panel footer kbd {
+  border: 1px solid var(--tnova-border, rgb(255 255 255 / 0.07));
+  border-radius: 4px;
+  padding: 0 4px;
+  font: inherit;
 }

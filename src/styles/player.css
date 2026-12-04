@@ -1,61 +1,80 @@
-/* Player: Container, Controls-Bar, Buttons. Kein Replacement der Twitch-Controls. */
-html.tnova .video-player__container {
-  border-radius: var(--tnova-radius);
-  overflow: hidden;
-  background: #000;
-  box-shadow: var(--tnova-shadow);
-}
+/* Player: eigener Rahmen mit Luft zum Nav/Seitenrand, Control-Bar, Zusatzbuttons.
+   Twitch positioniert .video-player selbst (absolute/inset:0) — Position nie überschreiben,
+   sonst kollabiert der Player auf Höhe 0. Eingerückt wird über padding am Wrapper:
+   Twitch messen die Breite daran und rechnen das 16:9-Verhältnis neu. */
 
-html.tnova [data-a-target="video-player"] {
+html.tnova .persistent-player {
+  padding: var(--tnova-gap) var(--tnova-gap) calc(var(--tnova-gap) - 4px) var(--tnova-gap) !important;
+  box-sizing: border-box !important;
   background: transparent !important;
 }
 
-/* Ambient-Glow als Box-Shadow: folgt den abgerundeten Ecken und wird nicht vom
-   Player-Wrapper beschnitten. Farbe kommt als CSS-Var aus dem Canvas-Sampler.
-   Position NICHT anfassen: Twitch setzt .video-player selbst auf absolute/inset:0 —
-   ein eigenes position:relative kollabiert den Player auf Höhe 0. */
+html.tnova .video-player__container {
+  border-radius: var(--tnova-radius) !important;
+  border: 1px solid var(--tnova-border);
+  overflow: hidden;
+  background: #000;
+}
+
+html.tnova [data-a-target="video-player"] { background: transparent !important; }
+
+/* Ambient-Glow als Box-Shadow: folgt den abgerundeten Ecken und wird nicht beschnitten. */
 html.tnova.tnova--glow .video-player__container {
   box-shadow:
-    0 0 0 1px rgb(255 255 255 / 0.04),
-    0 0 70px -12px var(--tnova-glow, transparent),
-    var(--tnova-shadow);
+    0 0 0 1px var(--tnova-border),
+    0 0 60px -12px var(--tnova-glow, transparent),
+    0 26px 60px -34px rgb(0 0 0 / 0.9);
   transition: box-shadow 900ms linear;
 }
 
-/* Controls-Bar */
+/* Control-Bar: ruhiger Verlauf, keine harte Kante */
 html.tnova [data-a-target="player-controls"] {
-  background: linear-gradient(180deg, rgb(8 8 14 / 0), rgb(8 8 14 / 0.86) 45%, rgb(6 6 12 / 0.97)) !important;
-  backdrop-filter: blur(10px);
-  border-top: 1px solid rgb(255 255 255 / 0.06);
-  padding: 4px 8px 6px;
+  background: linear-gradient(
+    180deg,
+    rgb(8 8 14 / 0) 0%,
+    rgb(8 8 14 / 0.72) 42%,
+    rgb(8 8 14 / 0.96) 100%
+  ) !important;
+  backdrop-filter: blur(8px);
+  padding: 6px 10px 8px !important;
+  border-top: 0;
 }
 
 html.tnova [data-a-target="player-controls"] button {
-  border-radius: 10px;
-  transition: background 120ms ease, transform 120ms ease;
+  border-radius: 8px;
+  transition: background 120ms ease;
 }
 html.tnova [data-a-target="player-controls"] button:hover {
-  background: rgb(255 255 255 / 0.12) !important;
-  transform: translateY(-1px);
+  background: rgb(255 255 255 / 0.14) !important;
 }
 
-/* Eigene Zusatzbuttons (Task 11 fügt sie ein) */
+/* Volumen-/Seek-Slider im Akzent */
+html.tnova [data-a-target="player-controls"] [role="slider"] [data-test-selector="tw-range__fill-value-selector"],
+html.tnova .volume-slider__slider-container [data-test-selector="tw-range__fill-value-selector"] {
+  background: var(--tnova-accent) !important;
+}
+
+/* Eigene Zusatzbuttons (speed, pip) */
 html.tnova [data-tnova-btn] {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 30px;
-  padding: 0 10px;
-  margin-left: 4px;
-  border-radius: 10px;
-  border: 1px solid var(--tnova-border);
-  background: rgb(255 255 255 / 0.06);
+  justify-content: center;
+  min-width: 34px;
+  height: 28px;
+  padding: 0 9px;
+  margin-left: 2px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: rgb(255 255 255 / 0.08);
   color: var(--tnova-text);
   font: 600 11px/1 var(--tnova-font);
+  letter-spacing: 0.02em;
   cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
 }
 html.tnova [data-tnova-btn]:hover {
   background: var(--tnova-accent-soft);
   border-color: var(--tnova-accent);
   color: #fff;
 }
+html.tnova [data-tnova-btn]:active { transform: translateY(1px); }

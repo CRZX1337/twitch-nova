@@ -1,4 +1,4 @@
-// Twitch Nova — Einstieg. Reihenfolge: CSS sofort, Features nach dem Mount, ein Observer für alles.
+// Twitch Nova — Einstieg: CSS sofort, Features nach dem Mount, ein Scan-Loop für alles.
 import tokensCss from './styles/tokens.css';
 import baseCss from './styles/base.css';
 import chatCss from './styles/chat.css';
@@ -8,10 +8,12 @@ import panelCss from './styles/panel.css';
 import { loadSettings, saveSettings } from './core/settings.js';
 import { S, throttle } from './core/dom.js';
 import { routeFromPath } from './core/router.js';
-import { decorateChatLine, formatClock } from './features/chat.js';
+import { decorateChatLine } from './features/chat.js';
 import { mountPlayerExtras, startGlow } from './features/player.js';
 import { mountPanel } from './features/panel.js';
 
+/* global __TNOVA_VERSION__ */
+const VERSION = typeof __TNOVA_VERSION__ !== 'undefined' ? __TNOVA_VERSION__ : 'dev';
 const STYLE_ID = 'tnova-style';
 const HTML = document.documentElement;
 
@@ -30,11 +32,9 @@ function applySettings(s) {
   cl.toggle('tnova--theme-aurora', s.theme === 'aurora');
   cl.toggle('tnova--theme-midnight', s.theme === 'midnight');
   cl.toggle('tnova--theme-mono', s.theme === 'mono');
-  cl.toggle('tnova--ts', !!s.chat.timestamps);
   cl.toggle('tnova--group', !!s.chat.grouping);
   cl.toggle('tnova--compact', !!s.chat.compact);
   cl.toggle('tnova--glow', !!s.player.glow);
-  cl.toggle('tnova--compact-nav', !!s.layout.compactNav);
   HTML.style.setProperty('--tnova-accent', s.accent);
   HTML.style.setProperty('--tnova-radius', `${s.radius}px`);
   HTML.dataset.tnovaTheme = s.theme;
@@ -46,7 +46,6 @@ const state = {
   seen: new WeakSet(),
   glowStop: null,
   glowVideo: null,
-  firstScan: true,
   route: routeFromPath(),
 };
 
@@ -80,20 +79,11 @@ function scan() {
   const chatRoot = document.querySelector(S.at('chat-scroller'));
   if (chatRoot) {
     const lines = chatRoot.querySelectorAll(S.at('chat-line-message'));
-    const fresh = [];
-    for (const el of lines) if (!state.seen.has(el)) fresh.push(el);
-
-    if (fresh.length && fresh.length <= 40) {
-      // Nur neue Zeilen bekommen eine Uhrzeit; Historie bleibt ohne Stempel.
-      // Beim allerersten Durchlauf ist alles Historie: keine erfundene Uhrzeit.
-      const ts = state.settings.chat.timestamps && !state.firstScan ? formatClock() : null;
-      for (const el of fresh) {
-        state.seen.add(el);
-        const prev = el.previousElementSibling?.matches?.(S.at('chat-line-message')) ? el.previousElementSibling : null;
-        decorateChatLine(el, prev, { timestamp: ts, grouping: state.settings.chat.grouping });
-      }
-    } else {
-      for (const el of fresh) state.seen.add(el); // Burst: nicht dekorieren, nur merken
+    for (const el of lines) {
+      if (state.seen.has(el)) continue;
+      state.seen.add(el);
+      const prev = el.previousElementSibling?.matches?.(S.at('chat-line-message')) ? el.previousElementSibling : null;
+      decorateChatLine(el, prev, { grouping: state.settings.chat.grouping });
     }
   }
 
@@ -110,20 +100,64 @@ function scan() {
     HTML.dataset.tnovaRoute = route;
   }
 
-  state.firstScan = false;
   window.__tnovaScanMs = performance.now() - t0;
 }
 
 const throttledScan = throttle(scan, 250);
 
-/* ---------- 4. Boot ---------- */
+/* ---------- 4. Selbsttest ---------- */
+function diag() {
+  const q = (s) => document.querySelectorAll(s).length;
+  const video = document.querySelector('.video-player__container video');
+  const player = document.querySelector('[data-a-target="video-player"]');
+  const chat = document.querySelector(S.at('chat-scroller'));
+  const out = {
+    version: VERSION,
+    route: routeFromPath(),
+    styleInjected: !!document.getElementById(STYLE_ID),
+    classes: [...HTML.classList].filter((c) => c.startsWith('tnova')),
+    settings: state.settings,
+    accentApplied: HTML.style.getPropertyValue('--tnova-accent').trim(),
+    radiusApplied: HTML.style.getPropertyValue('--tnova-radius').trim(),
+    colorScheme: getComputedStyle(HTML).colorScheme,
+    player: player ? {
+      height: Math.round(player.getBoundingClientRect().height),
+      width: Math.round(player.getBoundingClientRect().width),
+      radius: getComputedStyle(document.querySelector('.video-player__container')).borderRadius,
+      glow: player.style.getPropertyValue('--tnova-glow').trim() || null,
+      buttons: [...document.querySelectorAll('[data-tnova-btn]')].map((b) => b.textContent),
+      controls: !!document.querySelector('[data-a-target="player-controls"]'),
+    } : null,
+    chat: {
+      present: !!chat,
+      lines: q('[data-a-target="chat-line-message"]'),
+      grouped: q('[data-tnova-group]'),
+      shellRadius: document.querySelector('.chat-shell') ? getComputedStyle(document.querySelector('.chat-shell')).borderRadius : null,
+    },
+    panel: !!document.getElementById('tnova-panel'),
+    fab: !!document.getElementById('tnova-fab'),
+    scanMs: Math.round((window.__tnovaScanMs || 0) * 100) / 100,
+  };
+  console.table({
+    version: out.version,
+    style: out.styleInjected,
+    playerHeight: out.player?.height ?? 0,
+    buttons: out.player?.buttons?.join(','),
+    chatLines: out.chat.lines,
+    grouped: out.chat.grouped,
+    scanMs: out.scanMs,
+  });
+  return out;
+}
+
+/* ---------- 5. Boot ---------- */
 function boot() {
   HTML.dataset.tnovaRoute = state.route;
   scan();
   const mo = new MutationObserver(throttledScan);
   mo.observe(document.body, { childList: true, subtree: true });
-  window.__tnova = { state, scan, version: '0.1.0' }; // Debug-Handle
-  console.info('[Twitch Nova] aktiv', state.route);
+  window.__tnova = { state, scan, diag, version: VERSION };
+  console.info(`[Twitch Nova] ${VERSION} aktiv · ${state.route} · Selbsttest: __tnova.diag()`);
 }
 
 if (document.body) boot();

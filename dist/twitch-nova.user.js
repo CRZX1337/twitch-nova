@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Twitch Nova
 // @namespace    https://github.com/CRZX1337/twitch-nova
-// @version      1.0.2
+// @version      2.0.0
 // @description  Moderner Look für twitch.tv: Theme, Player-Chrome und Chat — als Userscript.
 // @author       CRZX1337
 // @homepageURL  https://github.com/CRZX1337/twitch-nova
@@ -18,43 +18,37 @@
 
 (() => {
   // src/styles/tokens.css
-  var tokens_default = '/* Design-Tokens. Alle Paletten setzen dieselben Variablen; Umschalten = Klassenwechsel. */\nhtml.tnova {\n  --tnova-bg: #0b0a12;\n  --tnova-bg-alt: #12111c;\n  --tnova-surface: #171624;\n  --tnova-surface-2: #1e1c2e;\n  --tnova-elevated: #232136;\n  --tnova-hover: rgb(255 255 255 / 0.06);\n  --tnova-text: #eef0f8;\n  --tnova-muted: #a2a6bd;\n  --tnova-border: rgb(255 255 255 / 0.08);\n  --tnova-accent: #7c5cff;\n  --tnova-accent-soft: color-mix(in srgb, var(--tnova-accent) 22%, transparent);\n  --tnova-radius: 12px;\n  --tnova-radius-sm: 8px;\n  --tnova-font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;\n  --tnova-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;\n  --tnova-shadow: 0 18px 45px rgb(0 0 0 / 0.45);\n}\n\nhtml.tnova.tnova--theme-midnight {\n  --tnova-bg: #07080d;\n  --tnova-bg-alt: #0d0f16;\n  --tnova-surface: #111420;\n  --tnova-surface-2: #171b2b;\n  --tnova-elevated: #1d2234;\n  --tnova-text: #e8ecf6;\n  --tnova-muted: #8f97ad;\n}\n\nhtml.tnova.tnova--theme-mono {\n  --tnova-bg: #0a0a0a;\n  --tnova-bg-alt: #101010;\n  --tnova-surface: #161616;\n  --tnova-surface-2: #1c1c1c;\n  --tnova-elevated: #232323;\n  --tnova-text: #f2f2f2;\n  --tnova-muted: #9a9a9a;\n}\n\n/* Twitch-eigene Tokens \xFCberschreiben \u2014 das tr\xE4gt Hintergr\xFCnde, Text, Rahmen, Radien. */\nhtml.tnova {\n  --color-background-body: var(--tnova-bg) !important;\n  --color-background-base: var(--tnova-bg-alt) !important;\n  --color-background-alt: var(--tnova-surface) !important;\n  --color-background-alt-2: var(--tnova-surface-2) !important;\n  --color-background-chat: var(--tnova-bg) !important;\n  --color-background-chat-alt: var(--tnova-surface) !important;\n  --color-background-hover: var(--tnova-hover) !important;\n  --color-text-base: var(--tnova-text) !important;\n  --color-text-alt: var(--tnova-text) !important;\n  --color-text-alt-2: var(--tnova-muted) !important;\n  --color-border-base: var(--tnova-border) !important;\n  --border-radius-small: calc(var(--tnova-radius) * 0.55) !important;\n  --border-radius-medium: calc(var(--tnova-radius) * 0.75) !important;\n  --border-radius-large: var(--tnova-radius) !important;\n}\n';
+  var tokens_default = '/* Design-Tokens. Paletten setzen dieselben Variablen; Umschalten = Klassenwechsel. */\nhtml.tnova {\n  --tnova-bg: #0c0b13;\n  --tnova-bg-alt: #121019;\n  --tnova-surface: #16141f;\n  --tnova-surface-2: #1d1a29;\n  --tnova-elevated: #241f33;\n  --tnova-hover: rgb(255 255 255 / 0.05);\n  --tnova-text: #f1f0f7;\n  --tnova-muted: #aaa8bf;\n  --tnova-border: rgb(255 255 255 / 0.07);\n  --tnova-border-strong: rgb(255 255 255 / 0.12);\n  --tnova-accent: #8b5cf6;\n  --tnova-accent-soft: color-mix(in srgb, var(--tnova-accent) 18%, transparent);\n  --tnova-radius: 14px;\n  --tnova-radius-sm: 9px;\n  --tnova-font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;\n  --tnova-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;\n  --tnova-shadow: 0 24px 60px -30px rgb(0 0 0 / 0.9);\n  --tnova-gap: 12px;\n}\n\nhtml.tnova.tnova--theme-midnight {\n  --tnova-bg: #06070c;\n  --tnova-bg-alt: #0b0d15;\n  --tnova-surface: #10131d;\n  --tnova-surface-2: #161a27;\n  --tnova-elevated: #1c2131;\n  --tnova-text: #e9ecf5;\n  --tnova-muted: #8a93a8;\n}\n\nhtml.tnova.tnova--theme-mono {\n  --tnova-bg: #0b0b0b;\n  --tnova-bg-alt: #101010;\n  --tnova-surface: #151515;\n  --tnova-surface-2: #1b1b1b;\n  --tnova-elevated: #222;\n  --tnova-text: #f2f2f2;\n  --tnova-muted: #9a9a9a;\n}\n\n/* Twitch-Tokens: nur Fl\xE4chen, Text und Rahmen \u2014 NICHT die globalen Radien,\n   sonst werden alle Twitch-Buttons und Inputs uniform gequetscht. */\nhtml.tnova {\n  color-scheme: dark;\n  --color-background-body: var(--tnova-bg) !important;\n  --color-background-base: var(--tnova-bg-alt) !important;\n  --color-background-alt: var(--tnova-surface) !important;\n  --color-background-alt-2: var(--tnova-surface-2) !important;\n  --color-background-chat: var(--tnova-bg) !important;\n  --color-background-chat-alt: var(--tnova-surface) !important;\n  --color-background-hover: var(--tnova-hover) !important;\n  --color-text-base: var(--tnova-text) !important;\n  --color-text-alt: var(--tnova-text) !important;\n  --color-text-alt-2: var(--tnova-muted) !important;\n  --color-border-base: var(--tnova-border) !important;\n}\n';
 
   // src/styles/base.css
-  var base_default = '/* Seiten-Chrome: Fl\xE4chen mit eingebackener Farbe, Scrollbars, Typo, Fokus. */\nhtml.tnova,\nhtml.tnova body {\n  background: var(--tnova-bg) !important;\n  color: var(--tnova-text);\n  font-family: var(--tnova-font);\n  -webkit-font-smoothing: antialiased;\n}\n\nhtml.tnova .top-nav__menu,\nhtml.tnova nav.top-nav {\n  background: color-mix(in srgb, var(--tnova-bg) 82%, transparent) !important;\n  backdrop-filter: blur(14px) saturate(140%);\n  border-bottom: 1px solid var(--tnova-border);\n}\n\nhtml.tnova .channel-root__info,\nhtml.tnova .channel-info-content,\nhtml.tnova .about-section__panel--content,\nhtml.tnova .community-highlight {\n  background: var(--tnova-surface) !important;\n  border: 1px solid var(--tnova-border);\n  border-radius: var(--tnova-radius);\n}\n\nhtml.tnova [data-test-selector="side-nav"] .side-nav-card__link:hover,\nhtml.tnova .side-nav-section a:hover {\n  background: var(--tnova-hover) !important;\n  border-radius: var(--tnova-radius-sm);\n}\n\n/* Kompakte Top-Nav */\nhtml.tnova.tnova--compact-nav nav.top-nav { height: 44px; }\nhtml.tnova.tnova--compact-nav .top-nav__menu { padding-top: 0 !important; padding-bottom: 0 !important; }\n\n/* Scrollbars: Firefox-Syntax + WebKit-Fallback. */\nhtml.tnova * {\n  scrollbar-width: thin;\n  scrollbar-color: var(--tnova-surface-2) transparent;\n}\nhtml.tnova *::-webkit-scrollbar { width: 10px; height: 10px; }\nhtml.tnova *::-webkit-scrollbar-thumb {\n  background: var(--tnova-surface-2);\n  border-radius: 999px;\n  border: 2px solid transparent;\n  background-clip: content-box;\n}\n\n/* Sichtbarer, aber ruhiger Fokusring (Twitch setzt teils outline:none). */\nhtml.tnova :focus-visible {\n  outline: 2px solid var(--tnova-accent) !important;\n  outline-offset: 2px !important;\n}\n';
+  var base_default = '/* Seiten-Chrome: Nav, Sidebar, Karten, Scrollbars, Fokus. */\n\nhtml.tnova,\nhtml.tnova body {\n  background: var(--tnova-bg) !important;\n  color: var(--tnova-text);\n  font-family: var(--tnova-font);\n  -webkit-font-smoothing: antialiased;\n}\n\n/* ---------- Top-Nav ---------- */\nhtml.tnova nav.top-nav {\n  background: color-mix(in srgb, var(--tnova-bg) 88%, transparent) !important;\n  backdrop-filter: blur(16px) saturate(150%);\n  border-bottom: 1px solid var(--tnova-border);\n}\n\nhtml.tnova .top-nav__menu {\n  background: transparent !important;\n  border: 0 !important;\n}\n\n/* Suchfeld: ruhiger Pill statt harter Kasten */\nhtml.tnova [data-a-target="nav-search-box"] input {\n  background: var(--tnova-surface) !important;\n  border: 1px solid var(--tnova-border) !important;\n  border-radius: 999px !important;\n  color: var(--tnova-text) !important;\n}\nhtml.tnova [data-a-target="nav-search-box"] input:focus {\n  border-color: var(--tnova-accent) !important;\n  box-shadow: 0 0 0 3px var(--tnova-accent-soft) !important;\n  background: var(--tnova-surface-2) !important;\n}\n\n/* ---------- Sidebar ---------- */\nhtml.tnova [data-test-selector="side-nav"] {\n  background: var(--tnova-bg) !important;\n  border-right: 1px solid var(--tnova-border);\n}\n\nhtml.tnova [data-test-selector="side-nav"] a {\n  border-radius: var(--tnova-radius-sm);\n  transition: background 120ms ease, color 120ms ease;\n}\n\nhtml.tnova [data-test-selector="side-nav"] a:hover {\n  background: var(--tnova-hover) !important;\n  color: var(--tnova-text) !important;\n}\n\n/* ---------- Karten auf der Kanalseite ---------- */\nhtml.tnova .channel-root__info,\nhtml.tnova .channel-info-content,\nhtml.tnova .about-section__panel--content,\nhtml.tnova .community-highlight {\n  background: var(--tnova-surface) !important;\n  border: 1px solid var(--tnova-border) !important;\n  border-radius: var(--tnova-radius) !important;\n}\n\nhtml.tnova .channel-root__info { margin-top: var(--tnova-gap); }\n\n/* ---------- Scrollbars ---------- */\nhtml.tnova * {\n  scrollbar-width: thin;\n  scrollbar-color: var(--tnova-surface-2) transparent;\n}\nhtml.tnova *::-webkit-scrollbar { width: 10px; height: 10px; }\nhtml.tnova *::-webkit-scrollbar-thumb {\n  background: var(--tnova-surface-2);\n  border-radius: 999px;\n  border: 2px solid transparent;\n  background-clip: content-box;\n}\nhtml.tnova *::-webkit-scrollbar-track { background: transparent; }\n\n/* ---------- Fokus + Auswahl ---------- */\nhtml.tnova :focus-visible {\n  outline: 2px solid var(--tnova-accent) !important;\n  outline-offset: 2px !important;\n}\n\nhtml.tnova ::selection {\n  background: var(--tnova-accent-soft);\n  color: var(--tnova-text);\n}\n';
 
   // src/styles/chat.css
-  var chat_default = '/* Chat: Rhythmus, Typo, Hover, Zust\xE4nde. Timestamps/Gruppen kommen aus Attributen. */\nhtml.tnova .chat-shell,\nhtml.tnova [data-test-selector="chat-room-component-layout"] {\n  background: linear-gradient(180deg, var(--tnova-bg-alt), var(--tnova-bg));\n  border-left: 1px solid var(--tnova-border);\n}\n\nhtml.tnova [data-a-target="chat-line-message"] {\n  padding: 3px 10px;\n  margin: 1px 6px;\n  border-radius: var(--tnova-radius-sm);\n  transition: background 120ms ease;\n  line-height: 1.45;\n}\n\nhtml.tnova [data-a-target="chat-line-message"]:hover {\n  background: var(--tnova-hover);\n}\n\nhtml.tnova .chat-line__username,\nhtml.tnova .chat-author__display-name {\n  font-weight: 600;\n  letter-spacing: 0.01em;\n}\n\nhtml.tnova .chat-badge {\n  height: 16px;\n  width: 16px;\n  border-radius: 4px;\n  vertical-align: middle;\n}\n\nhtml.tnova [data-a-target="chat-line-message-body"] {\n  font-size: 13px;\n}\n\nhtml.tnova .mention-fragment,\nhtml.tnova [data-a-target="chat-message-mention"] {\n  background: var(--tnova-accent-soft);\n  color: var(--tnova-accent);\n  border-radius: 4px;\n  padding: 0 3px;\n  font-weight: 600;\n}\n\nhtml.tnova .chat-line__message--deleted-notice,\nhtml.tnova [data-a-target="chat-deleted-message-placeholder"] {\n  color: var(--tnova-muted);\n  font-style: italic;\n  opacity: 0.7;\n}\n\n/* Timestamps: schmale Spalte links. Absolut positioniert, weil eine Inline-::before\n   vor einem Block-Kind (die Chatzeile beginnt mit <div>) sonst auf eigener Zeile landet. */\nhtml.tnova.tnova--ts [data-a-target="chat-line-message"] {\n  position: relative;\n  padding-left: 36px;\n}\nhtml.tnova.tnova--ts [data-a-target="chat-line-message"][data-tnova-ts]::before {\n  content: attr(data-tnova-ts);\n  position: absolute;\n  left: 0;\n  top: 4px;\n  width: 30px;\n  text-align: right;\n  font: 500 9px/1.4 var(--tnova-mono);\n  color: var(--tnova-muted);\n  opacity: 0.4;\n  transition: opacity 120ms ease;\n  pointer-events: none;\n}\nhtml.tnova.tnova--ts [data-a-target="chat-line-message"]:hover::before {\n  opacity: 0.9;\n}\n\n/* Gruppierung: Folgezeilen gleicher Autoren enger, in Kompakt zus\xE4tzlich ohne Namen. */\nhtml.tnova.tnova--group [data-tnova-group="cont"] {\n  padding-top: 0;\n  margin-top: 0;\n}\nhtml.tnova.tnova--group.tnova--compact [data-tnova-group="cont"] .chat-line__username-container {\n  display: none;\n}\n\n/* Eingabezeile */\nhtml.tnova .chat-wysiwyg-input-box,\nhtml.tnova [data-test-selector="chat-input"] {\n  background: var(--tnova-surface) !important;\n  border: 1px solid var(--tnova-border) !important;\n  border-radius: calc(var(--tnova-radius) * 0.8) !important;\n}\nhtml.tnova [data-test-selector="chat-input"]:focus-within {\n  border-color: var(--tnova-accent) !important;\n  box-shadow: 0 0 0 3px var(--tnova-accent-soft);\n}\nhtml.tnova [data-a-target="chat-send-button"] {\n  border-radius: calc(var(--tnova-radius) * 0.6);\n  background: var(--tnova-accent) !important;\n}\n';
+  var chat_default = '/* Chat: eigene Karte, ruhige Zeilen, klare Zust\xE4nde. */\n\nhtml.tnova .chat-shell {\n  background: var(--tnova-surface) !important;\n  border: 1px solid var(--tnova-border) !important;\n  border-radius: var(--tnova-radius) !important;\n  overflow: hidden;\n  margin-top: var(--tnova-gap);\n  margin-bottom: var(--tnova-gap);\n  height: calc(100% - var(--tnova-gap) * 2) !important;\n}\n\nhtml.tnova [data-test-selector="chat-room-component-layout"] {\n  background: transparent !important;\n  border: 0 !important;\n}\n\n/* Kopfzeile mit Trennlinie */\nhtml.tnova .chat-room__header,\nhtml.tnova [data-test-selector="chat-room-header-label"] {\n  border-bottom: 1px solid var(--tnova-border);\n}\nhtml.tnova [data-test-selector="chat-room-header-label"] {\n  font-weight: 600;\n  letter-spacing: 0.01em;\n}\n\n/* Zeilen */\nhtml.tnova .chat-scrollable-area__message-container { padding: 6px 8px; }\n\nhtml.tnova [data-a-target="chat-line-message"] {\n  padding: 4px 8px;\n  margin: 0;\n  border-radius: var(--tnova-radius-sm);\n  line-height: 1.5;\n  transition: background 100ms ease;\n}\n\nhtml.tnova [data-a-target="chat-line-message"]:hover {\n  background: var(--tnova-hover);\n}\n\nhtml.tnova .chat-line__username,\nhtml.tnova .chat-author__display-name {\n  font-weight: 600;\n  letter-spacing: 0.005em;\n}\n\nhtml.tnova .chat-badge {\n  height: 16px;\n  width: 16px;\n  border-radius: 3px;\n  vertical-align: middle;\n}\n\nhtml.tnova [data-a-target="chat-line-message-body"] { font-size: 13px; }\n\nhtml.tnova [data-a-target="chat-line-message-body"] .text-fragment { line-height: 1.5; }\n\n/* Mentions */\nhtml.tnova .mention-fragment,\nhtml.tnova [data-a-target="chat-message-mention"] {\n  background: var(--tnova-accent-soft);\n  color: var(--tnova-accent);\n  border-radius: 5px;\n  padding: 0 4px;\n  font-weight: 600;\n}\n\n/* Gel\xF6schte Nachrichten */\nhtml.tnova .chat-line__message--deleted-notice,\nhtml.tnova [data-a-target="chat-deleted-message-placeholder"] {\n  color: var(--tnova-muted);\n  font-style: italic;\n  opacity: 0.7;\n}\n\n/* Gruppierung: Folgezeilen gleicher Autoren enger; in Kompakt ohne Namen */\nhtml.tnova.tnova--group [data-tnova-group="cont"] { padding-top: 1px; }\nhtml.tnova.tnova--group.tnova--compact [data-tnova-group="cont"] .chat-line__username-container {\n  display: none;\n}\n\n/* Eingabe */\nhtml.tnova .chat-wysiwyg-input-box {\n  background: var(--tnova-surface-2) !important;\n  border: 1px solid var(--tnova-border) !important;\n  border-radius: 12px !important;\n  transition: border-color 120ms ease, box-shadow 120ms ease;\n}\n\nhtml.tnova .chat-wysiwyg-input-box:focus-within {\n  border-color: var(--tnova-accent) !important;\n  box-shadow: 0 0 0 3px var(--tnova-accent-soft);\n}\n\nhtml.tnova [data-test-selector="chat-input"] { color: var(--tnova-text) !important; }\n\nhtml.tnova [data-a-target="chat-send-button"] {\n  border-radius: 10px !important;\n  background: var(--tnova-accent) !important;\n  color: #fff !important;\n  font-weight: 600;\n}\nhtml.tnova [data-a-target="chat-send-button"]:hover {\n  filter: brightness(1.08);\n}\n';
 
   // src/styles/player.css
-  var player_default = '/* Player: Container, Controls-Bar, Buttons. Kein Replacement der Twitch-Controls. */\nhtml.tnova .video-player__container {\n  border-radius: var(--tnova-radius);\n  overflow: hidden;\n  background: #000;\n  box-shadow: var(--tnova-shadow);\n}\n\nhtml.tnova [data-a-target="video-player"] {\n  background: transparent !important;\n}\n\n/* Ambient-Glow als Box-Shadow: folgt den abgerundeten Ecken und wird nicht vom\n   Player-Wrapper beschnitten. Farbe kommt als CSS-Var aus dem Canvas-Sampler.\n   Position NICHT anfassen: Twitch setzt .video-player selbst auf absolute/inset:0 \u2014\n   ein eigenes position:relative kollabiert den Player auf H\xF6he 0. */\nhtml.tnova.tnova--glow .video-player__container {\n  box-shadow:\n    0 0 0 1px rgb(255 255 255 / 0.04),\n    0 0 70px -12px var(--tnova-glow, transparent),\n    var(--tnova-shadow);\n  transition: box-shadow 900ms linear;\n}\n\n/* Controls-Bar */\nhtml.tnova [data-a-target="player-controls"] {\n  background: linear-gradient(180deg, rgb(8 8 14 / 0), rgb(8 8 14 / 0.86) 45%, rgb(6 6 12 / 0.97)) !important;\n  backdrop-filter: blur(10px);\n  border-top: 1px solid rgb(255 255 255 / 0.06);\n  padding: 4px 8px 6px;\n}\n\nhtml.tnova [data-a-target="player-controls"] button {\n  border-radius: 10px;\n  transition: background 120ms ease, transform 120ms ease;\n}\nhtml.tnova [data-a-target="player-controls"] button:hover {\n  background: rgb(255 255 255 / 0.12) !important;\n  transform: translateY(-1px);\n}\n\n/* Eigene Zusatzbuttons (Task 11 f\xFCgt sie ein) */\nhtml.tnova [data-tnova-btn] {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  height: 30px;\n  padding: 0 10px;\n  margin-left: 4px;\n  border-radius: 10px;\n  border: 1px solid var(--tnova-border);\n  background: rgb(255 255 255 / 0.06);\n  color: var(--tnova-text);\n  font: 600 11px/1 var(--tnova-font);\n  cursor: pointer;\n}\nhtml.tnova [data-tnova-btn]:hover {\n  background: var(--tnova-accent-soft);\n  border-color: var(--tnova-accent);\n  color: #fff;\n}\n';
+  var player_default = '/* Player: eigener Rahmen mit Luft zum Nav/Seitenrand, Control-Bar, Zusatzbuttons.\n   Twitch positioniert .video-player selbst (absolute/inset:0) \u2014 Position nie \xFCberschreiben,\n   sonst kollabiert der Player auf H\xF6he 0. Einger\xFCckt wird \xFCber padding am Wrapper:\n   Twitch messen die Breite daran und rechnen das 16:9-Verh\xE4ltnis neu. */\n\nhtml.tnova .persistent-player {\n  padding: var(--tnova-gap) var(--tnova-gap) calc(var(--tnova-gap) - 4px) var(--tnova-gap) !important;\n  box-sizing: border-box !important;\n  background: transparent !important;\n}\n\nhtml.tnova .video-player__container {\n  border-radius: var(--tnova-radius) !important;\n  border: 1px solid var(--tnova-border);\n  overflow: hidden;\n  background: #000;\n}\n\nhtml.tnova [data-a-target="video-player"] { background: transparent !important; }\n\n/* Ambient-Glow als Box-Shadow: folgt den abgerundeten Ecken und wird nicht beschnitten. */\nhtml.tnova.tnova--glow .video-player__container {\n  box-shadow:\n    0 0 0 1px var(--tnova-border),\n    0 0 60px -12px var(--tnova-glow, transparent),\n    0 26px 60px -34px rgb(0 0 0 / 0.9);\n  transition: box-shadow 900ms linear;\n}\n\n/* Control-Bar: ruhiger Verlauf, keine harte Kante */\nhtml.tnova [data-a-target="player-controls"] {\n  background: linear-gradient(\n    180deg,\n    rgb(8 8 14 / 0) 0%,\n    rgb(8 8 14 / 0.72) 42%,\n    rgb(8 8 14 / 0.96) 100%\n  ) !important;\n  backdrop-filter: blur(8px);\n  padding: 6px 10px 8px !important;\n  border-top: 0;\n}\n\nhtml.tnova [data-a-target="player-controls"] button {\n  border-radius: 8px;\n  transition: background 120ms ease;\n}\nhtml.tnova [data-a-target="player-controls"] button:hover {\n  background: rgb(255 255 255 / 0.14) !important;\n}\n\n/* Volumen-/Seek-Slider im Akzent */\nhtml.tnova [data-a-target="player-controls"] [role="slider"] [data-test-selector="tw-range__fill-value-selector"],\nhtml.tnova .volume-slider__slider-container [data-test-selector="tw-range__fill-value-selector"] {\n  background: var(--tnova-accent) !important;\n}\n\n/* Eigene Zusatzbuttons (speed, pip) */\nhtml.tnova [data-tnova-btn] {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  min-width: 34px;\n  height: 28px;\n  padding: 0 9px;\n  margin-left: 2px;\n  border-radius: 8px;\n  border: 1px solid transparent;\n  background: rgb(255 255 255 / 0.08);\n  color: var(--tnova-text);\n  font: 600 11px/1 var(--tnova-font);\n  letter-spacing: 0.02em;\n  cursor: pointer;\n  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;\n}\nhtml.tnova [data-tnova-btn]:hover {\n  background: var(--tnova-accent-soft);\n  border-color: var(--tnova-accent);\n  color: #fff;\n}\nhtml.tnova [data-tnova-btn]:active { transform: translateY(1px); }\n';
 
   // src/styles/panel.css
-  var panel_default = '#tnova-fab {\n  position: fixed;\n  right: 18px;\n  bottom: 18px;\n  z-index: 2147483000;\n  width: 40px;\n  height: 40px;\n  border-radius: 999px;\n  border: 1px solid var(--tnova-border, rgb(255 255 255 / 0.12));\n  background: var(--tnova-surface-2, #1e1c2e);\n  color: var(--tnova-text, #eef0f8);\n  font: 700 14px/1 var(--tnova-font, sans-serif);\n  cursor: pointer;\n  opacity: 0.35;\n  transition: opacity 150ms ease, transform 150ms ease;\n}\n#tnova-fab:hover { opacity: 1; transform: scale(1.06); }\n\n#tnova-panel {\n  position: fixed;\n  right: 18px;\n  bottom: 70px;\n  z-index: 2147483001;\n  width: 288px;\n  max-height: min(72vh, 480px);\n  overflow-y: auto;\n  padding: 14px;\n  border-radius: 14px;\n  border: 1px solid var(--tnova-border, rgb(255 255 255 / 0.1));\n  background: color-mix(in srgb, var(--tnova-surface, #171624) 92%, transparent);\n  backdrop-filter: blur(18px);\n  color: var(--tnova-text, #eef0f8);\n  font: 500 12px/1.4 var(--tnova-font, sans-serif);\n  box-shadow: 0 24px 60px rgb(0 0 0 / 0.5);\n}\n#tnova-panel[hidden] { display: none; }\n#tnova-panel header {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  margin-bottom: 10px;\n  font-size: 13px;\n}\n#tnova-panel header button {\n  background: none;\n  border: 0;\n  color: inherit;\n  font-size: 18px;\n  cursor: pointer;\n}\n#tnova-panel label {\n  display: grid;\n  gap: 4px;\n  margin-bottom: 10px;\n  color: var(--tnova-muted, #a2a6bd);\n}\n#tnova-panel label.row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  color: var(--tnova-text, #eef0f8);\n}\n#tnova-panel select,\n#tnova-panel input[type="color"] {\n  width: 100%;\n  height: 30px;\n  border-radius: 8px;\n  border: 1px solid var(--tnova-border, rgb(255 255 255 / 0.1));\n  background: var(--tnova-surface-2, #1e1c2e);\n  color: inherit;\n}\n#tnova-panel footer {\n  margin-top: 6px;\n  color: var(--tnova-muted, #a2a6bd);\n  font-size: 10px;\n  text-align: right;\n}\n';
+  var panel_default = '/* Einstellungs-Panel: eigener Layer \xFCber der Seite, 8px-Raster. */\n\n#tnova-fab {\n  position: fixed;\n  right: 16px;\n  bottom: 16px;\n  z-index: 2147483000;\n  width: 38px;\n  height: 38px;\n  border-radius: 999px;\n  border: 1px solid var(--tnova-border-strong, rgb(255 255 255 / 0.14));\n  background: var(--tnova-surface-2, #1d1a29);\n  color: var(--tnova-text, #f1f0f7);\n  font: 700 13px/1 var(--tnova-font, sans-serif);\n  cursor: pointer;\n  opacity: 0.4;\n  transition: opacity 150ms ease, transform 150ms ease, border-color 150ms ease;\n}\n#tnova-fab:hover {\n  opacity: 1;\n  transform: scale(1.05);\n  border-color: var(--tnova-accent, #8b5cf6);\n}\n\n#tnova-panel {\n  position: fixed;\n  right: 16px;\n  bottom: 64px;\n  z-index: 2147483001;\n  width: 280px;\n  max-height: min(72vh, 470px);\n  overflow-y: auto;\n  padding: 16px;\n  border-radius: 16px;\n  border: 1px solid var(--tnova-border-strong, rgb(255 255 255 / 0.12));\n  background: color-mix(in srgb, var(--tnova-surface, #16141f) 94%, transparent);\n  backdrop-filter: blur(20px) saturate(140%);\n  color: var(--tnova-text, #f1f0f7);\n  font: 500 12px/1.45 var(--tnova-font, sans-serif);\n  box-shadow: 0 24px 60px rgb(0 0 0 / 0.55);\n  scrollbar-width: thin;\n}\n#tnova-panel[hidden] { display: none; }\n\n#tnova-panel header {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  margin-bottom: 14px;\n}\n#tnova-panel header strong { font-size: 13px; letter-spacing: 0.01em; }\n#tnova-panel header button {\n  width: 24px;\n  height: 24px;\n  display: grid;\n  place-items: center;\n  border: 0;\n  border-radius: 7px;\n  background: transparent;\n  color: var(--tnova-muted, #9c9ab0);\n  font-size: 16px;\n  line-height: 1;\n  cursor: pointer;\n}\n#tnova-panel header button:hover {\n  background: var(--tnova-hover, rgb(255 255 255 / 0.06));\n  color: var(--tnova-text, #f1f0f7);\n}\n\n#tnova-panel .tnova-section {\n  margin: 0 0 12px;\n  padding: 0 0 12px;\n  border-bottom: 1px solid var(--tnova-border, rgb(255 255 255 / 0.07));\n}\n#tnova-panel .tnova-section:last-of-type { border-bottom: 0; padding-bottom: 0; }\n\n#tnova-panel .tnova-label {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  margin-bottom: 6px;\n  color: var(--tnova-muted, #9c9ab0);\n  font-size: 10px;\n  font-weight: 600;\n  letter-spacing: 0.08em;\n  text-transform: uppercase;\n}\n\n#tnova-panel select,\n#tnova-panel input[type="color"] {\n  width: 100%;\n  height: 32px;\n  border-radius: 9px;\n  border: 1px solid var(--tnova-border, rgb(255 255 255 / 0.07));\n  background: var(--tnova-surface-2, #1d1a29);\n  color: inherit;\n  font: inherit;\n  cursor: pointer;\n}\n#tnova-panel select { padding: 0 8px; }\n#tnova-panel input[type="color"] { padding: 3px; }\n\n#tnova-panel input[type="range"] {\n  width: 100%;\n  height: 4px;\n  accent-color: var(--tnova-accent, #8b5cf6);\n  cursor: pointer;\n}\n\n#tnova-panel .tnova-toggle {\n  display: flex;\n  align-items: center;\n  gap: 9px;\n  padding: 5px 0;\n  color: var(--tnova-text, #f1f0f7);\n  cursor: pointer;\n}\n#tnova-panel .tnova-toggle input {\n  width: 15px;\n  height: 15px;\n  accent-color: var(--tnova-accent, #8b5cf6);\n  cursor: pointer;\n}\n\n#tnova-panel footer {\n  margin-top: 10px;\n  color: var(--tnova-muted, #9c9ab0);\n  font-size: 10px;\n  display: flex;\n  justify-content: space-between;\n}\n#tnova-panel footer kbd {\n  border: 1px solid var(--tnova-border, rgb(255 255 255 / 0.07));\n  border-radius: 4px;\n  padding: 0 4px;\n  font: inherit;\n}\n';
 
   // src/core/settings.js
-  var STORAGE_KEY = "tnova.settings.v1";
+  var STORAGE_KEY = "tnova.settings.v2";
   var DEFAULTS = {
-    version: 1,
-    enabled: true,
+    version: 2,
     theme: "aurora",
     // 'aurora' | 'midnight' | 'mono'
-    accent: "#7c5cff",
-    radius: 12,
+    accent: "#8b5cf6",
+    radius: 14,
     // px, 0..20
     chat: {
-      timestamps: true,
       grouping: true,
       compact: false
     },
     player: {
       glow: true,
       speedControls: true,
-      pipButton: true,
-      rounded: true
-    },
-    layout: {
-      compactNav: true
+      pipButton: true
     }
   };
   var isObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
@@ -69,9 +63,9 @@
   function loadSettings(storage = globalThis.localStorage) {
     try {
       const raw = storage?.getItem(STORAGE_KEY);
-      return raw ? mergeSettings(DEFAULTS, JSON.parse(raw)) : { ...DEFAULTS };
+      return raw ? mergeSettings(DEFAULTS, JSON.parse(raw)) : structuredClone(DEFAULTS);
     } catch {
-      return { ...DEFAULTS };
+      return structuredClone(DEFAULTS);
     }
   }
   function saveSettings(settings, storage = globalThis.localStorage) {
@@ -119,19 +113,12 @@
   }
 
   // src/features/chat.js
-  var TS_ATTR = "data-tnova-ts";
   var GROUP_ATTR = "data-tnova-group";
-  function formatClock(date = /* @__PURE__ */ new Date()) {
-    const h = String(date.getHours()).padStart(2, "0");
-    const m = String(date.getMinutes()).padStart(2, "0");
-    return `${h}:${m}`;
-  }
   function decorateChatLine(el, prev, opts = {}) {
     if (!el || typeof el.setAttribute !== "function") return el;
-    if (el.hasAttribute(TS_ATTR)) return el;
-    const user = el.getAttribute("data-a-user") || "";
-    if (opts.timestamp) el.setAttribute(TS_ATTR, opts.timestamp);
     if (!opts.grouping) return el;
+    if (el.hasAttribute(GROUP_ATTR)) return el;
+    const user = el.getAttribute("data-a-user") || "";
     const same = !!prev && !!user && prev.getAttribute("data-a-user") === user;
     el.setAttribute(GROUP_ATTR, same ? "cont" : "first");
     return el;
@@ -215,6 +202,9 @@
         video.playbackRate = nextSpeed(video.playbackRate || 1);
         btn.textContent = formatSpeed(video.playbackRate);
       });
+      video.addEventListener("ratechange", () => {
+        speedBtn.textContent = formatSpeed(video.playbackRate);
+      });
       anchor.appendChild(speedBtn);
     }
     if (opts.pip) {
@@ -226,6 +216,12 @@
           console.warn("[Twitch Nova] PiP nicht m\xF6glich", err);
         }
       });
+      video.addEventListener("enterpictureinpicture", () => {
+        pipBtn.dataset.active = "1";
+      });
+      video.addEventListener("leavepictureinpicture", () => {
+        delete pipBtn.dataset.active;
+      });
       anchor.appendChild(pipBtn);
     }
     return true;
@@ -233,6 +229,13 @@
 
   // src/features/panel.js
   var ID = "tnova-panel";
+  var ROWS = [
+    ["chat.grouping", "Chat gruppieren"],
+    ["chat.compact", "Kompakt (ohne Namen)"],
+    ["player.glow", "Ambient-Glow"],
+    ["player.speedControls", "Speed-Button"],
+    ["player.pipButton", "PiP-Button"]
+  ];
   function mountPanel(state2, { onSettings }) {
     if (!document.body) return;
     let root = document.getElementById(ID);
@@ -245,23 +248,34 @@
         <strong>Twitch Nova</strong>
         <button type="button" data-tnova-close aria-label="Schlie\xDFen">\xD7</button>
       </header>
-      <label>Theme
+
+      <div class="tnova-section">
+        <div class="tnova-label">Palette</div>
         <select data-key="theme">
           <option value="aurora">Aurora</option>
           <option value="midnight">Midnight</option>
           <option value="mono">Mono</option>
         </select>
-      </label>
-      <label>Akzent <input type="color" data-key="accent"></label>
-      <label>Radius <input type="range" min="0" max="20" step="1" data-key="radius"></label>
-      <label class="row"><input type="checkbox" data-key="chat.timestamps"> Timestamps</label>
-      <label class="row"><input type="checkbox" data-key="chat.grouping"> Autoren gruppieren</label>
-      <label class="row"><input type="checkbox" data-key="chat.compact"> Kompakter Chat</label>
-      <label class="row"><input type="checkbox" data-key="player.glow"> Ambient-Glow</label>
-      <label class="row"><input type="checkbox" data-key="player.speedControls"> Speed-Button</label>
-      <label class="row"><input type="checkbox" data-key="player.pipButton"> PiP-Button</label>
-      <label class="row"><input type="checkbox" data-key="layout.compactNav"> Kompakte Top-Nav</label>
-      <footer>Alt + Shift + T</footer>`;
+      </div>
+
+      <div class="tnova-section">
+        <div class="tnova-label"><span>Akzent</span></div>
+        <input type="color" data-key="accent">
+      </div>
+
+      <div class="tnova-section">
+        <div class="tnova-label"><span>Eckenradius</span><span data-out="radius">14 px</span></div>
+        <input type="range" min="0" max="20" step="1" data-key="radius">
+      </div>
+
+      <div class="tnova-section">
+        ${ROWS.map(([key, label]) => `<label class="tnova-toggle"><input type="checkbox" data-key="${key}"> ${label}</label>`).join("")}
+      </div>
+
+      <footer>
+        <span>Einstellungen <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></span>
+        <span data-out="version"></span>
+      </footer>`;
       document.body.appendChild(root);
       const fab = document.createElement("button");
       fab.type = "button";
@@ -275,6 +289,7 @@
           e.preventDefault();
           toggle();
         }
+        if (e.key === "Escape" && !root.hidden) toggle(false);
       });
       root.querySelector("[data-tnova-close]").addEventListener("click", () => toggle(false));
       const read = (key) => key.split(".").reduce((o, k) => o?.[k], state2.settings);
@@ -283,6 +298,7 @@
         root.querySelector('[data-key="theme"]').value = s.theme;
         root.querySelector('[data-key="accent"]').value = s.accent;
         root.querySelector('[data-key="radius"]').value = String(s.radius);
+        root.querySelector('[data-out="radius"]').textContent = `${s.radius} px`;
         for (const el of root.querySelectorAll('input[type="checkbox"]')) {
           el.checked = !!read(el.dataset.key);
         }
@@ -296,6 +312,12 @@
         onSettings(next);
         sync();
       };
+      root.addEventListener("input", (e) => {
+        const el = e.target;
+        const key = el.dataset?.key;
+        if (!key) return;
+        if (el.type === "range") write(key, Number(el.value));
+      });
       root.addEventListener("change", (e) => {
         const el = e.target;
         const key = el.dataset?.key;
@@ -305,6 +327,7 @@
       });
       root.__sync = sync;
     }
+    root.querySelector('[data-out="version"]').textContent = `v${window.__tnova?.version ?? ""}`;
     root.__sync?.();
   }
   function toggle(force) {
@@ -315,6 +338,7 @@
   }
 
   // src/main.js
+  var VERSION = true ? "2.0.0" : "dev";
   var STYLE_ID = "tnova-style";
   var HTML = document.documentElement;
   function injectStyle() {
@@ -330,11 +354,9 @@
     cl.toggle("tnova--theme-aurora", s.theme === "aurora");
     cl.toggle("tnova--theme-midnight", s.theme === "midnight");
     cl.toggle("tnova--theme-mono", s.theme === "mono");
-    cl.toggle("tnova--ts", !!s.chat.timestamps);
     cl.toggle("tnova--group", !!s.chat.grouping);
     cl.toggle("tnova--compact", !!s.chat.compact);
     cl.toggle("tnova--glow", !!s.player.glow);
-    cl.toggle("tnova--compact-nav", !!s.layout.compactNav);
     HTML.style.setProperty("--tnova-accent", s.accent);
     HTML.style.setProperty("--tnova-radius", `${s.radius}px`);
     HTML.dataset.tnovaTheme = s.theme;
@@ -344,7 +366,6 @@
     seen: /* @__PURE__ */ new WeakSet(),
     glowStop: null,
     glowVideo: null,
-    firstScan: true,
     route: routeFromPath()
   };
   injectStyle();
@@ -370,17 +391,11 @@
     const chatRoot = document.querySelector(S.at("chat-scroller"));
     if (chatRoot) {
       const lines = chatRoot.querySelectorAll(S.at("chat-line-message"));
-      const fresh = [];
-      for (const el of lines) if (!state.seen.has(el)) fresh.push(el);
-      if (fresh.length && fresh.length <= 40) {
-        const ts = state.settings.chat.timestamps && !state.firstScan ? formatClock() : null;
-        for (const el of fresh) {
-          state.seen.add(el);
-          const prev = el.previousElementSibling?.matches?.(S.at("chat-line-message")) ? el.previousElementSibling : null;
-          decorateChatLine(el, prev, { timestamp: ts, grouping: state.settings.chat.grouping });
-        }
-      } else {
-        for (const el of fresh) state.seen.add(el);
+      for (const el of lines) {
+        if (state.seen.has(el)) continue;
+        state.seen.add(el);
+        const prev = el.previousElementSibling?.matches?.(S.at("chat-line-message")) ? el.previousElementSibling : null;
+        decorateChatLine(el, prev, { grouping: state.settings.chat.grouping });
       }
     }
     mountPanel(state, {
@@ -394,17 +409,59 @@
       state.route = route;
       HTML.dataset.tnovaRoute = route;
     }
-    state.firstScan = false;
     window.__tnovaScanMs = performance.now() - t0;
   }
   var throttledScan = throttle(scan, 250);
+  function diag() {
+    const q = (s) => document.querySelectorAll(s).length;
+    const video = document.querySelector(".video-player__container video");
+    const player = document.querySelector('[data-a-target="video-player"]');
+    const chat = document.querySelector(S.at("chat-scroller"));
+    const out = {
+      version: VERSION,
+      route: routeFromPath(),
+      styleInjected: !!document.getElementById(STYLE_ID),
+      classes: [...HTML.classList].filter((c) => c.startsWith("tnova")),
+      settings: state.settings,
+      accentApplied: HTML.style.getPropertyValue("--tnova-accent").trim(),
+      radiusApplied: HTML.style.getPropertyValue("--tnova-radius").trim(),
+      colorScheme: getComputedStyle(HTML).colorScheme,
+      player: player ? {
+        height: Math.round(player.getBoundingClientRect().height),
+        width: Math.round(player.getBoundingClientRect().width),
+        radius: getComputedStyle(document.querySelector(".video-player__container")).borderRadius,
+        glow: player.style.getPropertyValue("--tnova-glow").trim() || null,
+        buttons: [...document.querySelectorAll("[data-tnova-btn]")].map((b) => b.textContent),
+        controls: !!document.querySelector('[data-a-target="player-controls"]')
+      } : null,
+      chat: {
+        present: !!chat,
+        lines: q('[data-a-target="chat-line-message"]'),
+        grouped: q("[data-tnova-group]"),
+        shellRadius: document.querySelector(".chat-shell") ? getComputedStyle(document.querySelector(".chat-shell")).borderRadius : null
+      },
+      panel: !!document.getElementById("tnova-panel"),
+      fab: !!document.getElementById("tnova-fab"),
+      scanMs: Math.round((window.__tnovaScanMs || 0) * 100) / 100
+    };
+    console.table({
+      version: out.version,
+      style: out.styleInjected,
+      playerHeight: out.player?.height ?? 0,
+      buttons: out.player?.buttons?.join(","),
+      chatLines: out.chat.lines,
+      grouped: out.chat.grouped,
+      scanMs: out.scanMs
+    });
+    return out;
+  }
   function boot() {
     HTML.dataset.tnovaRoute = state.route;
     scan();
     const mo = new MutationObserver(throttledScan);
     mo.observe(document.body, { childList: true, subtree: true });
-    window.__tnova = { state, scan, version: "0.1.0" };
-    console.info("[Twitch Nova] aktiv", state.route);
+    window.__tnova = { state, scan, diag, version: VERSION };
+    console.info(`[Twitch Nova] ${VERSION} aktiv \xB7 ${state.route} \xB7 Selbsttest: __tnova.diag()`);
   }
   if (document.body) boot();
   else document.addEventListener("DOMContentLoaded", boot, { once: true });
