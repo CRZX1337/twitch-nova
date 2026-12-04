@@ -37,6 +37,44 @@ html.tnova.tnova--glow .persistent-player {
   transition: background 220ms ease;
 }
 
+/* Vollbild: Twitchs Vollbild gehört dem Video. Kein Rahmen, keine Rundung, kein Glow —
+   nur die Control-Bar bleibt gestylt. Klasse kommt aus main.js (fullscreenchange). */
+html.tnova.tnova--fullscreen .persistent-player,
+html.tnova .persistent-player:fullscreen {
+  padding: 0 !important;
+  background: #000 !important;
+  border-radius: 0 !important;
+}
+
+html.tnova.tnova--fullscreen .video-player__container,
+html.tnova .video-player__container:fullscreen {
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+html.tnova.tnova--fullscreen .video-player__container video {
+  border-radius: 0 !important;
+}
+
+/* Twitch setzt am Wrapper inline width/max-height — im Vollbild muss das weg,
+   sonst bleibt ein Rand bzw. die Höhe wird beschnitten. */
+html.tnova.tnova--fullscreen .persistent-player:fullscreen,
+html.tnova .persistent-player:fullscreen,
+html.tnova.tnova--fullscreen [data-a-target="video-player"]:fullscreen,
+html.tnova .video-player:fullscreen {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 100vh !important;
+  max-width: 100vw !important;
+}
+
+html.tnova.tnova--fullscreen .video-player__container:fullscreen,
+html.tnova .video-player__container:fullscreen {
+  width: 100% !important;
+  height: 100% !important;
+}
+
 /* Control-Bar: ruhiger Verlauf, keine harte Kante */
 html.tnova [data-a-target="player-controls"] {
   background: linear-gradient(

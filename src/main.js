@@ -72,7 +72,16 @@ function scan() {
 
 const throttledScan = throttle(scan, 300);
 
-/* ---------- 4. Hotkey: Twitchs Chat-Einstellungen öffnen (unsere Sektion liegt darin) ---------- */
+/* ---------- 4. Vollbild: Rahmen, Radius und Glow haben dort nichts zu suchen ---------- */
+function syncFullscreen() {
+  const fs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+  HTML.classList.toggle('tnova--fullscreen', fs);
+}
+
+document.addEventListener('fullscreenchange', syncFullscreen);
+document.addEventListener('webkitfullscreenchange', syncFullscreen);
+
+/* ---------- 5. Hotkey: Twitchs Chat-Einstellungen öffnen (unsere Sektion liegt darin) ---------- */
 document.addEventListener('keydown', (e) => {
   if (e.altKey && e.shiftKey && e.code === 'KeyT') {
     e.preventDefault();
@@ -111,6 +120,7 @@ function diag() {
         }
       : null,
     chat: chat ? { radius: getComputedStyle(chat).borderRadius, bg: getComputedStyle(chat).backgroundColor } : null,
+    fullscreen: HTML.classList.contains('tnova--fullscreen'),
     chatSettingsOpen: !!balloon,
     sectionMounted: !!document.querySelector('[data-tnova-settings]'),
   };
@@ -130,6 +140,7 @@ function diag() {
 /* ---------- 6. Boot ---------- */
 function boot() {
   HTML.dataset.tnovaRoute = state.route;
+  syncFullscreen();
   scan();
   new MutationObserver(throttledScan).observe(document.body, { childList: true, subtree: true });
   window.__tnova = { state, scan, diag, version: VERSION };
