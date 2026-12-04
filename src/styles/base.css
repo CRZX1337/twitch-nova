@@ -1,0 +1,62 @@
+/* Seiten-Chrome: Flächen mit eingebackener Farbe, Scrollbars, Typo, Fokus. */
+html.tnova,
+html.tnova body {
+  background: var(--tnova-bg) !important;
+  color: var(--tnova-text);
+  font-family: var(--tnova-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+html.tnova .top-nav__menu,
+html.tnova nav.top-nav {
+  background: color-mix(in srgb, var(--tnova-bg) 82%, transparent) !important;
+  backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid var(--tnova-border);
+}
+
+html.tnova .channel-root__info,
+html.tnova .channel-info-content,
+html.tnova .about-section__panel--content,
+html.tnova .community-highlight {
+  background: var(--tnova-surface) !important;
+  border: 1px solid var(--tnova-border);
+  border-radius: var(--tnova-radius);
+}
+
+html.tnova [data-test-selector="side-nav"] .side-nav-card__link:hover,
+html.tnova .side-nav-section a:hover {
+  background: var(--tnova-hover) !important;
+  border-radius: var(--tnova-radius-sm);
+}
+
+/* Kompakte Top-Nav */
+html.tnova.tnova--compact-nav nav.top-nav { height: 44px; }
+html.tnova.tnova--compact-nav .top-nav__menu { padding-top: 0 !important; padding-bottom: 0 !important; }
+
+/* Sidebar nur bei Hover. Best effort: Twitchs Layout ist flex-basiert;
+   wenn es hier klemmt, Setting `layout.sidebarHover` auf false stellen. */
+html.tnova.tnova--hover-sidebar [data-test-selector="side-nav"] {
+  width: 50px;
+  overflow: hidden;
+  transition: width 160ms ease;
+}
+html.tnova.tnova--hover-sidebar [data-test-selector="side-nav"]:hover { width: 240px; }
+
+/* Scrollbars: Firefox-Syntax + WebKit-Fallback. */
+html.tnova * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--tnova-surface-2) transparent;
+}
+html.tnova *::-webkit-scrollbar { width: 10px; height: 10px; }
+html.tnova *::-webkit-scrollbar-thumb {
+  background: var(--tnova-surface-2);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+/* Sichtbarer, aber ruhiger Fokusring (Twitch setzt teils outline:none). */
+html.tnova :focus-visible {
+  outline: 2px solid var(--tnova-accent) !important;
+  outline-offset: 2px !important;
+}

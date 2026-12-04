@@ -1,0 +1,69 @@
+/* Player: Container, Controls-Bar, Buttons. Kein Replacement der Twitch-Controls. */
+html.tnova .video-player__container {
+  border-radius: var(--tnova-radius);
+  overflow: hidden;
+  background: #000;
+  box-shadow: var(--tnova-shadow);
+}
+
+html.tnova [data-a-target="video-player"] {
+  background: transparent !important;
+}
+
+/* Ambient-Glow: eigene Ebene hinter dem Player. Farbe kommt per CSS-Var aus JS.
+   Wichtig: Glow auf den Player-Wrapper (nicht auf den Container — der ist opak/schwarz). */
+/* Position NICHT anfassen: Twitch setzt .video-player selbst auf absolute/inset:0.
+   Ein eigenes position:relative kollabiert den Player auf Höhe 0. */
+html.tnova.tnova--glow [data-a-target="video-player"]::before {
+  content: "";
+  position: absolute;
+  inset: -14%;
+  z-index: 0;
+  background: var(--tnova-glow, transparent);
+  filter: blur(70px) saturate(150%);
+  opacity: 0.5;
+  pointer-events: none;
+  transition: background 900ms linear;
+}
+html.tnova.tnova--glow .video-player__container {
+  position: relative;
+  z-index: 1; /* Video liegt über der Glow-Ebene */
+}
+
+/* Controls-Bar */
+html.tnova [data-a-target="player-controls"] {
+  background: linear-gradient(180deg, rgb(8 8 14 / 0), rgb(8 8 14 / 0.86) 45%, rgb(6 6 12 / 0.97)) !important;
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgb(255 255 255 / 0.06);
+  padding: 4px 8px 6px;
+}
+
+html.tnova [data-a-target="player-controls"] button {
+  border-radius: 10px;
+  transition: background 120ms ease, transform 120ms ease;
+}
+html.tnova [data-a-target="player-controls"] button:hover {
+  background: rgb(255 255 255 / 0.12) !important;
+  transform: translateY(-1px);
+}
+
+/* Eigene Zusatzbuttons (Task 11 fügt sie ein) */
+html.tnova [data-tnova-btn] {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  margin-left: 4px;
+  border-radius: 10px;
+  border: 1px solid var(--tnova-border);
+  background: rgb(255 255 255 / 0.06);
+  color: var(--tnova-text);
+  font: 600 11px/1 var(--tnova-font);
+  cursor: pointer;
+}
+html.tnova [data-tnova-btn]:hover {
+  background: var(--tnova-accent-soft);
+  border-color: var(--tnova-accent);
+  color: #fff;
+}

@@ -1,0 +1,86 @@
+/* Chat: Rhythmus, Typo, Hover, Zustände. Timestamps/Gruppen kommen aus Attributen. */
+html.tnova .chat-shell,
+html.tnova [data-test-selector="chat-room-component-layout"] {
+  background: linear-gradient(180deg, var(--tnova-bg-alt), var(--tnova-bg));
+  border-left: 1px solid var(--tnova-border);
+}
+
+html.tnova [data-a-target="chat-line-message"] {
+  padding: 3px 10px;
+  margin: 1px 6px;
+  border-radius: var(--tnova-radius-sm);
+  transition: background 120ms ease;
+  line-height: 1.45;
+}
+
+html.tnova [data-a-target="chat-line-message"]:hover {
+  background: var(--tnova-hover);
+}
+
+html.tnova .chat-line__username,
+html.tnova .chat-author__display-name {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+html.tnova .chat-badge {
+  height: 16px;
+  width: 16px;
+  border-radius: 4px;
+  vertical-align: middle;
+}
+
+html.tnova [data-a-target="chat-line-message-body"] {
+  font-size: 13px;
+}
+
+html.tnova .mention-fragment,
+html.tnova [data-a-target="chat-message-mention"] {
+  background: var(--tnova-accent-soft);
+  color: var(--tnova-accent);
+  border-radius: 4px;
+  padding: 0 3px;
+  font-weight: 600;
+}
+
+html.tnova .chat-line__message--deleted-notice,
+html.tnova [data-a-target="chat-deleted-message-placeholder"] {
+  color: var(--tnova-muted);
+  font-style: italic;
+  opacity: 0.7;
+}
+
+/* Timestamps: nur wenn Settings es sagen (Klasse am html-Element). */
+html.tnova.tnova--ts [data-a-target="chat-line-message"][data-tnova-ts]::before {
+  content: attr(data-tnova-ts);
+  font: 500 10px/1 var(--tnova-mono);
+  color: var(--tnova-muted);
+  opacity: 0.55;
+  margin-right: 6px;
+  vertical-align: 1px;
+}
+
+/* Gruppierung: Folgezeilen gleicher Autoren enger, in Kompakt zusätzlich ohne Namen. */
+html.tnova.tnova--group [data-tnova-group="cont"] {
+  padding-top: 0;
+  margin-top: 0;
+}
+html.tnova.tnova--group.tnova--compact [data-tnova-group="cont"] .chat-line__username-container {
+  display: none;
+}
+
+/* Eingabezeile */
+html.tnova .chat-wysiwyg-input-box,
+html.tnova [data-test-selector="chat-input"] {
+  background: var(--tnova-surface) !important;
+  border: 1px solid var(--tnova-border) !important;
+  border-radius: calc(var(--tnova-radius) * 0.8) !important;
+}
+html.tnova [data-test-selector="chat-input"]:focus-within {
+  border-color: var(--tnova-accent) !important;
+  box-shadow: 0 0 0 3px var(--tnova-accent-soft);
+}
+html.tnova [data-a-target="chat-send-button"] {
+  border-radius: calc(var(--tnova-radius) * 0.6);
+  background: var(--tnova-accent) !important;
+}

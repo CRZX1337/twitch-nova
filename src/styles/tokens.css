@@ -1,0 +1,57 @@
+/* Design-Tokens. Alle Paletten setzen dieselben Variablen; Umschalten = Klassenwechsel. */
+html.tnova {
+  --tnova-bg: #0b0a12;
+  --tnova-bg-alt: #12111c;
+  --tnova-surface: #171624;
+  --tnova-surface-2: #1e1c2e;
+  --tnova-elevated: #232136;
+  --tnova-hover: rgb(255 255 255 / 0.06);
+  --tnova-text: #eef0f8;
+  --tnova-muted: #a2a6bd;
+  --tnova-border: rgb(255 255 255 / 0.08);
+  --tnova-accent: #7c5cff;
+  --tnova-accent-soft: color-mix(in srgb, var(--tnova-accent) 22%, transparent);
+  --tnova-radius: 12px;
+  --tnova-radius-sm: 8px;
+  --tnova-font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --tnova-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
+  --tnova-shadow: 0 18px 45px rgb(0 0 0 / 0.45);
+}
+
+html.tnova.tnova--theme-midnight {
+  --tnova-bg: #07080d;
+  --tnova-bg-alt: #0d0f16;
+  --tnova-surface: #111420;
+  --tnova-surface-2: #171b2b;
+  --tnova-elevated: #1d2234;
+  --tnova-text: #e8ecf6;
+  --tnova-muted: #8f97ad;
+}
+
+html.tnova.tnova--theme-mono {
+  --tnova-bg: #0a0a0a;
+  --tnova-bg-alt: #101010;
+  --tnova-surface: #161616;
+  --tnova-surface-2: #1c1c1c;
+  --tnova-elevated: #232323;
+  --tnova-text: #f2f2f2;
+  --tnova-muted: #9a9a9a;
+}
+
+/* Twitch-eigene Tokens überschreiben — das trägt Hintergründe, Text, Rahmen, Radien. */
+html.tnova {
+  --color-background-body: var(--tnova-bg) !important;
+  --color-background-base: var(--tnova-bg-alt) !important;
+  --color-background-alt: var(--tnova-surface) !important;
+  --color-background-alt-2: var(--tnova-surface-2) !important;
+  --color-background-chat: var(--tnova-bg) !important;
+  --color-background-chat-alt: var(--tnova-surface) !important;
+  --color-background-hover: var(--tnova-hover) !important;
+  --color-text-base: var(--tnova-text) !important;
+  --color-text-alt: var(--tnova-text) !important;
+  --color-text-alt-2: var(--tnova-muted) !important;
+  --color-border-base: var(--tnova-border) !important;
+  --border-radius-small: calc(var(--tnova-radius) * 0.55) !important;
+  --border-radius-medium: calc(var(--tnova-radius) * 0.75) !important;
+  --border-radius-large: var(--tnova-radius) !important;
+}
