@@ -61,9 +61,10 @@ html.tnova .channel-root__info { margin-top: var(--tnova-gap); }
 /* ---------- Popover & Menüs (Chat-Einstellungen, Player-Menü, Kontextmenüs) ----------
    Twitch nutzt dafür Balloons mit hartem Grau (rgb(50,50,57)) und 6px Radius. */
 html.tnova [data-a-target$="-balloon"],
+html.tnova [data-a-target^="player-settings"],
 html.tnova .chat-settings__popover,
 html.tnova .player-settings-menu,
-html.tnova [data-a-target="player-settings-menu"],
+html.tnova [class*="player-menu"],
 html.tnova [role="menu"] {
   background: var(--tnova-elevated) !important;
   border: 1px solid var(--tnova-border) !important;
